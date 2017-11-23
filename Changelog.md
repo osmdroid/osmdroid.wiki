@@ -17,7 +17,10 @@ This list only includes major highlights or breaking changes. Check [here](https
  * Geopackage feature tiles and feature > overlays converter
  * Geopackage support for feature sets via conversion and via tile rendering
  * Max zoom to 29
- * Hardware acceleration turned on by default
+ * Hardware acceleration is now available for polygon and polyline
+ * Permissions were removed from the AAR library, you'll have to add them to your app's manifest if you need them
+ * Map View repetition can now be disabled
+ * Many new samples
 
 ## 5.6.5
 
