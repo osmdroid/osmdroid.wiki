@@ -47,7 +47,7 @@ this.mMapView.getOverlayManager().getTilesOverlay().setLoadingLineColor(Color.ar
 
 ## Notes on programmatic construction of the MapView
 
-Osmdroid supports the manual creating (not XML Layout based) construction of MapViews. In fact, it's used throughout the examples. BE CAREFUL creating the view manually, it's very easy to accidentally introduce memory leaks in your application this way. You'll have to handle onDestoryView and manually call MapView#onDetach.
+Osmdroid supports the manual creating (not XML Layout based) construction of MapViews. In fact, it's used throughout the examples. BE CAREFUL creating the view manually, it's very easy to accidentally introduce memory leaks in your application this way.
 
 Prefer using MapViews via xml layouts instead as demonstrated in 
 
