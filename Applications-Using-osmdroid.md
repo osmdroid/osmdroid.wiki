@@ -35,6 +35,7 @@ Projects using osmdroid jar/aar
 * [Trackbook](https://github.com/y20k/trackbook/)
 * [OSMNavigator](https://github.com/MKergall/osmbonuspack/wiki/OSMNavigator)
 * [Dragobrat](https://play.google.com/store/apps/details?id=org.dragobrat)
+* [GeoTrack : GPS tracker for Image geolocation](https://play.google.com/store/apps/details?id=com.panaustik.geotrack)
 
 Projects using a copy of osmdroid source
 
