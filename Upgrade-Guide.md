@@ -7,7 +7,8 @@
  - With floating point zoom, custom implementations of overlays may have to perform some tweaking.
  - MapView in a recycler is now supported and functions on API16+ devices. This sets the default value for `view.setHasTransientState(true)` when the MapView is created. If this causes issues, you can opt out of this setting via the new `IConfiguration#setMapViewRecyclerFriendly(boolean)` setting
  - The built zoom controls have been removed in favor of a simple overlay based classes with some basic always on screen zoom buttons. There's no API change so you can still use the `MapView.setUseBuiltInZoomControls(true/false)`. If this doesn't work for you, fork, fix, and pr. The old zoom buttons were actually built into the Android and were memory leak prone and will log some nasty warning messages under certain circumstances. 
- - Permissions were removed from the AAR library, so you may need to update your apk's manifest file depending on your usage scenario.
+ - Permissions were removed from the AAR library's manifest.xml, so you may need to update your apk's manifest file depending on your usage scenario.
+ - Enabling hardware acceleration should now be supportable on all devices.
 
 ## From version 5.6.4 to 5.6.5
 
