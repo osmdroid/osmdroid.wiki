@@ -7,10 +7,7 @@ First of all, create your Android project, and follow [HowToMaven](How-to-includ
 ## Manifest
 In most cases, you will have to set the following authorizations in your AndroidManifest.xml:
 ```xml
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/> 
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
-<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
@@ -18,8 +15,6 @@ If you are only using parts of the library, you can adjust the permissions accor
 
 **Online tile provider**
 ```xml
-<uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
-<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 <uses-permission android:name="android.permission.INTERNET" />
 ```
 **Offline tile provider and storing tiles**
@@ -28,7 +23,6 @@ If you are only using parts of the library, you can adjust the permissions accor
 ```
 **Location provider**
 ```xml
-<uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/> 
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
 ```
 
