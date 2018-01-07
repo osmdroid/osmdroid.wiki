@@ -9,6 +9,7 @@ In most cases, you will have to set the following authorizations in your Android
 ```xml
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
 <uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"  />
 <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" />
 ```
 If you are only using parts of the library, you can adjust the permissions accordingly.
@@ -16,6 +17,7 @@ If you are only using parts of the library, you can adjust the permissions accor
 **Online tile provider**
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
+<uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"  />
 ```
 **Offline tile provider and storing tiles**
 ```xml
