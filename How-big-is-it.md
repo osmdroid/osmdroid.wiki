@@ -2,7 +2,7 @@
 
 Since we can only run the dex counter on APKs, the best estimates we can give are on the sample/example applications.
 
-So in general, osmdroid is pretty small in terms of method counts. Just the base `osmdroid-android` library is around 2k methods. The sample app, geopackage, mapsforge and the android support libraries they require, increase this to nearly 40k. The breakdown is below
+So in general, osmdroid is pretty small in terms of method counts. Just the base `osmdroid-android` library is around 2k methods. The sample app, geopackage, mapsforge and the android support libraries they require, increase this to nearly 40k. The breakdown is below for version 5.6.5. For the last release version, see http://osmdroid.github.io/osmdroid/reports/OpenStreetMapViewer/dex-count/index.html. 
 
 ````
 Processing C:\projects\osmdroid\OpenStreetMapViewer\build\outputs\apk\OpenStreetMapViewer-5.6.6-SNAPSHOT-debug.apk
