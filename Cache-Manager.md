@@ -1,4 +1,4 @@
-Originally written by user MKer as part of osmbonuspack (migrated somewhere around version 5.3), the Cache Manager provides a number of super cool kick ass functions. Here's a few quick highlights
+Originally written by user MKer as part of osmbonuspack (migrated somewhere around version 5.3), the Cache Manager provides a number of super cool kick ass functions. Here's a few quick highlights:
 
 - Download and cache tiles for a given geographic area (bounds and min/max zoom)
 - Download and cache tiles for a given set of way points (set of points and min/max zoom)
@@ -27,7 +27,7 @@ few meters beside.
 Don't be afraid that's not so much, and in fact, only the first tile downloads 8 tiles more, because when you continue your trip,
 some of the next 8 new tiles have already be downloaded.  
 
-For example, consider that you define the path drawn ![on this image](http://i.imgur.com/Vxf9Z06.jpg):  
+For example, consider that you define the path drawn ![on this image](images/cachemanager1.jpg):  
 To explain what the algorithm do, I only take 3 characteristics points 1, 2 and 3.  
 The red point 1 belongs to the the red tinted tile. It will download the 1+8 tiles in the big red square.  
 The green point 2 belongs to the the green tinted tile. It will download the 1+8 tiles in the big green square.  
@@ -41,7 +41,7 @@ For point 3, you will only download the 3 more tiles above the big green square.
 
 #So here is the big advantage#
 So of course, if you only need an offline map for this zoom level, because `WPCacheManager` downloads adjacent tiles, the result is not better because it will download more tiles than the original algorithm.
-Now, consider that you need to download this map from level 13 up to level 18. You will qucikly understand the advantage taking a look below where you can see all tiles downloaded to cover the area at level 18 ![this image](http://i.imgur.com/O2hu8ur.jpg).
+Now, consider that you need to download this map from level 13 up to level 18. You will qucikly understand the advantage taking a look below where you can see all tiles downloaded to cover the area at level 18 ![this image](images/cachemanager2.jpg).
   
 # New methods:
 So the new methods have been added to OSMDroid CacheManager. All added methods take care of the extra tiles downloaded 
