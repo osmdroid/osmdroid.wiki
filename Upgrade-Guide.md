@@ -19,6 +19,12 @@ Version 6.0.0 has some major changes. I'd suggest extensive testing with your ap
  - The various deprecated methods in `OpenStreetMapsTileProviderConstants` have been removed. Replacement calls are now in IConfigurationProvider.
  - Advisory only, this version increases the method counts for osmdroid-android to around 3000
 
+### Removed APIs/Classes
+
+ - MapViewConstants
+
+
+
 ## From version 5.6.4 to 5.6.5
 
  - Several new fields were added to `IConfigurationProvider` interface. If you've written your own, expect to do some work (it's minor). If you've extended the `DefaultConfigurationProvider`, then you should be ok.
