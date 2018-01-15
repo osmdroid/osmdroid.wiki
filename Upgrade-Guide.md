@@ -21,7 +21,8 @@ Version 6.0.0 has some major changes. I'd suggest extensive testing with your ap
 
 ### Removed APIs/Classes
 
- - MapViewConstants
+ - osmdroid-android/src/main/java/org/osmdroid/util/constants/UtilConstants.java
+ - osmdroid-android/src/main/java/org/osmdroid/views/util/constants/MapViewConstants.java
 
 
 
