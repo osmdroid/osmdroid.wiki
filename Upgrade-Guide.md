@@ -8,14 +8,15 @@
 
 Version 6.0.0 has some major changes. I'd suggest extensive testing with your application(s) before rolling out updates.
 
-- If you were previously using the geopackage support library, several of the class and packages names were changed. Impacts should be minimal
+- Lifecycle changes. MapView now has a `onPause` and `onResume`. These calls are passed on to all overlays classes. In general, this was added to help reduce the amount of boilerplate code that users of osmdroid-android would need to do properly handle start/stopping the compass and gps sensors. This code was all incorporated into those overlays. Bottom line, you can probably delete any code you have in your application related to starting/stopping GPS or Compass overlays and replace it with `mapView.onPause()` and `mapView.onResumse()` calls.
+- If you were previously using the geopackage support library, several of the class and packages names were changed. Impacts should be minimal, but expect some find and replace work.
  - Several new fields were added to `IConfigurationProvider` interface. If you've written your own, expect to do some work (it's minor). If you've extended the `DefaultConfigurationProvider`, then you should be ok.
  - There was several changes to MapView and MapController, none of which should be breaking. These methods involve getting/setting the current zoom level and animation to a zoom level. Impacts should be minimal.
  - With floating point zoom, custom implementations of overlays may have to perform some tweaking.
  - MapView in a recycler is now supported and functions on API16+ devices. This sets the default value for `view.setHasTransientState(true)` when the MapView is created. If this causes issues, you can opt out of this setting via the new `IConfiguration#setMapViewRecyclerFriendly(boolean)` setting
  - Permissions were removed from the AAR library's manifest.xml, so you may need to update your apk's manifest file depending on your usage scenario.
- - Enabling hardware acceleration should now be supportable on all devices.
- - The various deprecated methods in `OpenStreetMapsTileProviderConstants` have been removed
+ - Enabling hardware acceleration should now be supportable on all devices, however there are still some performance issues with polygons.
+ - The various deprecated methods in `OpenStreetMapsTileProviderConstants` have been removed. Replacement calls are now in IConfigurationProvider.
  - Advisory only, this version increases the method counts for osmdroid-android to around 3000
 
 ## From version 5.6.4 to 5.6.5
