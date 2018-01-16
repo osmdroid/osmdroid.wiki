@@ -24,7 +24,11 @@ Version 6.0.0 has some major changes. I'd suggest extensive testing with your ap
  - osmdroid-android/src/main/java/org/osmdroid/util/constants/UtilConstants.java
  - osmdroid-android/src/main/java/org/osmdroid/views/util/constants/MapViewConstants.java
 
+### Deprecated
 
+ - All APIs referencing Lat/Lon based on E6
+ - All APIs referencing Zoom level based Int
+ - All APIs related to `setMapListener`, replaced by add/remove MapListener
 
 ## From version 5.6.4 to 5.6.5
 
