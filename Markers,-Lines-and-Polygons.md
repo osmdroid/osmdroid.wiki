@@ -40,7 +40,7 @@ mMapView.getOverlays().add(mOverlay);
 
 ### Marker
 
-The Marker overlay was generously donated to osmdroid from osmdroidbonuspack. It mirrors the Google Maps v2 API.
+The Marker overlay was generously donated to osmdroid from [osmdroidbonuspack](https://github.com/MKergall/osmbonuspack/). It mirrors the Google Maps v2 API.
 
 ![Marker](https://github.com/osmdroid/osmdroid/raw/master/osmdroid-android/src/main/java/org/osmdroid/views/overlay/doc-files/marker-classes.png)
 
@@ -66,7 +66,7 @@ The bubble can be customized with your own layouts too
 
 #### Marker using a text label instead of an icon
 
-The marker class can render a simple text label for icons without an icon. This is an opt in feature and is global. It is super useful for certain KML scenarios (osmbonuspack required).
+The marker class can render a simple text label for icons without an icon. This is an opt in feature and is global. It is super useful for certain KML scenarios (osmbonuspack required for KML parsing).
 
 ```java
 //enables this opt in feature
@@ -143,7 +143,7 @@ osmdroid includes two classes that more or less mirror Google Maps v2 API, the `
 ```java
 List<GeoPoint> geoPoints = new ArrayList<>();
 //add your points here
-Polyline line = new Polyline();
+Polyline line = new Polyline();   //see note below!
 line.setPoints(geoPoints);
 line.setOnClickListener(new Polyline.OnClickListener() {
 	@Override
@@ -161,7 +161,7 @@ map.getOverlayManager().add(line);
 ```java
 List<GeoPoint> geoPoints = new ArrayList<>();
 //add your points here
-Polygon polygon = new Polygon();
+Polygon polygon = new Polygon();    //see note below
 polygon.setFillColor(Color.argb(75, 255,0,0));
 geoPoints.add(geoPoints.get(0));    //forces the loop to close
 polygon.setPoints(geoPoints);
@@ -175,6 +175,14 @@ polygon.setHoles(holes);
 map.getOverlayManager().add(polygon);
 ```
 ![](https://github.com/osmdroid/osmdroid/raw/master/src/site/images/polygon.png)
+
+### Polyline and Polygon notes
+
+Both Polyline and Polygons support
+
+- InfoWindow (the cartoon bubble that is displayed when clicking on the item). The default (built in) info window is only available when using the alternate constructor of PolyLine(map) and Polygon(map). The default zero args constructor can still be used but you'll have to provide your own info window.
+- The location over the InfoWindow anchor point can be overridden by extending both classes and overriding the appropriate method. In both classes, the default is to use the first point.
+
 
 ### Folder Overlay
 
