@@ -20,7 +20,7 @@ Make sure you don't set the MapView to be "clickable". If you are using xml layo
 
 Turn off hardware acceleration in your manifest. See Prerequisites.
 
-Update, turning off hardware acceleration is generally not required unless you have specific problems with a given device
+Update, turning off hardware acceleration is generally **not** required unless you have specific problems with a given device
 
 This condition can also occur if you somehow manage to change the screen resolution of your android device or virtual machine and do not reboot before launching osmdroid.
 
@@ -90,7 +90,7 @@ Behaviors to expect when at zoom > 20
 
 ## Support for Zoom > 22
 
-Right now it's not possible, but there are MANY open tickets on this, please don't open another one. 
+v6.0.0 and up, 29 is supported. Prior to that Zoom 22. 
 
 # If you get 'resource not found' error
 
