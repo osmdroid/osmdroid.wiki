@@ -43,14 +43,14 @@ Static elements UI do not move with the map panning, zooming or rotation. This c
 
 Here's an example taken from `CopyrightOverlay`.
 
-```
+````
 Paint paint = new Paint();
 ....
 map.getProjection().save(canvas, false, false);
 //draw here
 canvas.drawText(map.getTileProvider().getTileSource().getCopyrightNotice(), x, y, paint);
 map.getProjection().restore(canvas, false);
-```
+````
 
 This draws at the on screen pixel coordinate point of x,y using the `paint` object's styling.
 
@@ -60,9 +60,9 @@ These elements scale on zoom, rotate with rotation, and pan with the map as if t
 
 Assuming your "stuff to draw on screen" has some kind of geo point associated with it, the first thing you'll probably need to do is to figure out if your stuff needs to be drawn on screen.
 
-```
+````
 final Projection pj = mapView.getProjection();
-```
+````
 
 The `Projection` class is super important and provides the ability to convert to/from
 
