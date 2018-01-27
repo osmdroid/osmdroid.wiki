@@ -20,7 +20,7 @@ public void draw(Canvas canvas, MapView map, boolean shadow) {
  }
  //draw your stuff here
 }
-```
+````
 
 ## Understanding the Draw cycle
 
