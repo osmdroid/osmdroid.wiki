@@ -80,3 +80,25 @@ canvas.restore();
 ````
 
 This will draw your stuff oriented in the same direction as the map (osmdroid can rotate the map so that north is in any direction needed).
+
+## Handling Android Lifecycle Events
+
+### onDetach
+
+This is required for releasing resources. This happens when
+
+- Your overlay is removed from the map view
+- When the map view is destroyed
+
+### onPause and onResume
+
+This happens when
+
+- MapView#onPause() is called
+- MapView#onResumse() is called
+
+### Handing user input
+
+The `Overlay` class has a whole bunch of methods you can override in order to support different types of user input, such as touch, long press, short press, mouse actions, scrolling, etc. 
+
+It is often that you may want to perform some kind of "hit test" in your code, specifically on press/tap events. This is useful for when a user clicks on your map "thing". For non-static elements, you'll want to take the user point `Point`, which is on screen pixel coordinates, then use the `Projection` class's methods to convert the `Point` to a `GeoPoint` then make your own comparisons in order to determine if your overlay should handle the event.
