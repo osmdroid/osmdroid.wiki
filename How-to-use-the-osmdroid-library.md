@@ -192,6 +192,8 @@ this.mOsmv.setMultiTouchControls(true);
 
 ## How to add the My Location overlay
 
+Note: you need manifest Fine Location permissions and if you are targeting API23+ APIs, you have to ask the user to explicitly grant location runtime permissions.
+
 ````java
 this.mLocationOverlay = new MyLocationNewOverlay(new GpsMyLocationProvider(context),mMapView);
 this.mLocationOverlay.enableMyLocation();
