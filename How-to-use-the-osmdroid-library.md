@@ -194,6 +194,10 @@ this.mOsmv.setMultiTouchControls(true);
 
 Note: you need manifest Fine Location permissions and if you are targeting API23+ APIs, you have to ask the user to explicitly grant location runtime permissions.
 
+Notice: this is a very simple example that does not handle android lifecycle correctly.
+Versions 5.6.5 and older, you'll need to handle automatically disabling/enabling the location provider with android life cycle events.
+Version 6.0.0, this is handled so long as you call map view onPause and onResume appropriately.
+
 ````java
 this.mLocationOverlay = new MyLocationNewOverlay(new GpsMyLocationProvider(context),mMapView);
 this.mLocationOverlay.enableMyLocation();
@@ -202,6 +206,9 @@ mMapView.getOverlays().add(this.mLocationOverlay);
 
 ## How to add a compass overlay
 
+Notice: this is a very simple example that does not handle android lifecycle correctly.
+Versions 5.6.5 and older, you'll need to handle automatically disabling/enabling the compass/orientation provider with android life cycle events.
+Version 6.0.0, this is handled so long as you call map view onPause and onResume appropriately.
 ````java
 this.mCompassOverlay = new CompassOverlay(context, new InternalCompassOrientationProvider(context), mMapView);
 this.mCompassOverlay.enableCompass();
@@ -240,9 +247,9 @@ mMinimapOverlay.setHeight(dm.heightPixels / 5);
 mMapView.getOverlays().add(this.mMinimapOverlay);
 ````
 
-Pro tip: If you want the minimap to stay put when rotation is enabled, create a second map view in your layout file, then wire up a change listener on the main map and use that to set the location on the minimap. For the reverse, you need to do the same process, however, you have to filter map motion events to prevent infinite looping. There's an example on how to sync the views within the example application.
+Versions 5.6.5 and older: If you want the minimap to stay put when rotation is enabled, create a second map view in your layout file, then wire up a change listener on the main map and use that to set the location on the minimap. For the reverse, you need to do the same process, however, you have to filter map motion events to prevent infinite looping. There's an example on how to sync the views within the example application.
 
-
+Version 6.0.0: the above tip is no longer necessary.
 
 
 ## How do I place icons on the map with a click listener?
@@ -285,7 +292,7 @@ See https://github.com/osmdroid/osmdroid/wiki/Map-Sources
 
 ## Using osmdroid in a recycler view
 
-Applies to: v5.6.5 and older. (v5.6.6+ has this fix applied already)
+Applies to: v5.6.5 and older. (v6.0.0 has this fix applied already)
 
 It has been brought up a view times that osmdroid's `MapView` does not play nicely in a `RecyclerView`. The `MapView` is a custom android `ViewGroup` that implements the necessary API calls that ViewGroup requires, namely onDetachedFromWindow. In this function call, osmdroid basically calls destructors on all associated overlays, threading, tile loading, etc. This is destructive and cannot be reinitialized. This was done primarily to prevent memory leaks. Since `ViewGroup` does not have a destroy method or anything else that happens during garbage collection, this is really the only place we can put clean up code. As such, using the map in a recycler view won't work without this simple one liner.
 
