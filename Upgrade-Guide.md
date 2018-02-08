@@ -18,6 +18,7 @@ Version 6.0.0 has some major changes. I'd suggest extensive testing with your ap
  - Enabling hardware acceleration should now be supportable on all devices, however there are still some performance issues with polygons.
  - The various deprecated methods in `OpenStreetMapsTileProviderConstants` have been removed. Replacement calls are now in IConfigurationProvider.
  - Advisory only, this version increases the method counts for osmdroid-android to around 3000
+ - The LatLonGridlineOverlay has been deprecated in favor of LatLonGridlineOverlay2, which has a much cleaner and simpler integration.
 
 ### Removed APIs/Classes
 
