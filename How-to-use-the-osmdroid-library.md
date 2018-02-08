@@ -57,6 +57,7 @@ import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
 import org.osmdroid.views.MapView;
 
 public class MainActivity extends Activity {
+    MapView map = null;
     @Override public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         Context ctx = getApplicationContext();
@@ -64,7 +65,7 @@ public class MainActivity extends Activity {
         Configuration.getInstance().load(ctx, PreferenceManager.getDefaultSharedPreferences(ctx));
         setContentView(R.layout.activity_main);
 
-        MapView map = (MapView) findViewById(R.id.map);
+        map = (MapView) findViewById(R.id.map);
         map.setTileSource(TileSourceFactory.MAPNIK);
     }
 
@@ -75,6 +76,11 @@ public class MainActivity extends Activity {
         //SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         //Configuration.getInstance().save(this, prefs);
         Configuration.getInstance().load(this, PreferenceManager.getDefaultSharedPreferences(this));
+        map.onResume(); //needed for compass, my location overlays, v6.0.0 and up
+    }
+    public void onPause(){
+        super.onPause();
+        map.onPause();  //needed for compass, my location overlays, v6.0.0 and up
     }
 }
 ```
@@ -214,6 +220,19 @@ this.mCompassOverlay = new CompassOverlay(context, new InternalCompassOrientatio
 this.mCompassOverlay.enableCompass();
 mMapView.getOverlays().add(this.mCompassOverlay);
 ````
+
+## How to enable the Grid line Overlay
+
+Useful for displaying latitude/longitude grid lines.
+
+v5.2 up to v5.6.5, see the sample app's source code from those tagged versions.
+
+v6.0.0 and up
+````java
+LatLonGridlineOverlay2 overlay = new LatLonGridlineOverlay2();
+mMapView.getOverlays().add(overlay);
+````
+
 
 ## How to enable rotation gestures
 
