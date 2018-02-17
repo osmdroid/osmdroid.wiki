@@ -6,6 +6,9 @@ This list only includes major highlights or breaking changes. Check [here](https
 
 ## 6.x (some future version)
 
+ * ESRI shape file reader
+ * Polyline, Polygon and Marker optimizations
+
 
 ## 6.0.0
   
