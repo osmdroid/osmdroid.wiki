@@ -13,9 +13,10 @@ Version 6.0.0 has some major changes. I'd suggest extensive testing with your ap
  - Several new fields were added to `IConfigurationProvider` interface. If you've written your own, expect to do some work (it's minor). If you've extended the `DefaultConfigurationProvider`, then you should be ok.
  - There was several changes to MapView and MapController, none of which should be breaking. These methods involve getting/setting the current zoom level and animation to a zoom level. Impacts should be minimal.
  - With floating point zoom, custom implementations of overlays may have to perform some tweaking.
+ - Expect higher memory usage due to increase memory caching of map tiles. Previous versions used on average 50-60MB of ram to run. v6 can use around 100MB.
  - MapView in a recycler is now supported and functions on API16+ devices. This sets the default value for `view.setHasTransientState(true)` when the MapView is created. If this causes issues, you can opt out of this setting via the new `IConfiguration#setMapViewRecyclerFriendly(boolean)` setting
  - Permissions were removed from the AAR library's manifest.xml, so you may need to update your apk's manifest file depending on your usage scenario.
- - Enabling hardware acceleration should now be supportable on all devices, however there are still some performance issues with polygons.
+ - Enabling hardware acceleration should now be supportable on all devices, however there are still some performance issues with polygons (to be addressed in v6.1)
  - The various deprecated methods in `OpenStreetMapsTileProviderConstants` have been removed. Replacement calls are now in IConfigurationProvider.
  - Advisory only, this version increases the method counts for osmdroid-android to around 3000
  - The LatLonGridlineOverlay has been deprecated in favor of LatLonGridlineOverlay2, which has a much cleaner and simpler integration.
