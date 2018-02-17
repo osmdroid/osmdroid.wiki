@@ -4,7 +4,7 @@
  - The built zoom controls have been removed in favor of a simple overlay based classes with some basic always on screen zoom buttons. There's no API change so you can still use the `MapView.setUseBuiltInZoomControls(true/false)`. If this doesn't work for you, fork, fix, and pr. The old zoom buttons were actually built into the Android and were memory leak prone and will log some nasty warning messages under certain circumstances. 
 
 
-## From version 5.6.5 to 6.0.0 (under dev)
+## From version 5.6.5 to 6.0.0
 
 Version 6.0.0 has some major changes. I'd suggest extensive testing with your application(s) before rolling out updates.
 
