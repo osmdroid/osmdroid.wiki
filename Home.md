@@ -21,6 +21,7 @@ Chances are good that you want to get a map up and running in your app as soon a
  * [Tile Caching Settings](Tile-Caching-Settings)
  * [osmdroid thirdparty](osmdroid-thirdparty)
  * [MapsForge](Mapsforge)
+ * [Ground Overlay](Ground-Overlay)
 
 ## Upgrades and Changes
  * [Upgrade Guide](Upgrade-Guide)
