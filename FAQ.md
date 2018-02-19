@@ -100,3 +100,14 @@ This is because osmdroid uses a number of graphics (Android drawables) that repr
 2. Pull in the osmdroid example application's drawable files into your own application.
 
 This process is detailed here [How-to-use-the-osmdroid-library#create-a-custom-resource-proxy](How-to-use-the-osmdroid-library#create-a-custom-resource-proxy)
+
+## I've added a MyNewLocationOverlay to the map and nothing happens
+
+This gets asked a lot. Here's the most common reasons for it not to work
+
+ - Does your device have GPS?
+ - Does your device have GPS service enabled?
+ - osmdroid only adds the GPS location service by default (in certain versions), you may need to add the Network Location server to the list of sensors that the overlay queries for.
+ - Are you outside and have a GPS signal?
+ - Do you have permissions granted in the manifest? (mandatory)
+ - If targeting API23+, have you asked the user for runtime permissions? (also mandatory)
