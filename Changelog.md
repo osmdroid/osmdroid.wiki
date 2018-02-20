@@ -9,6 +9,9 @@ This list only includes major highlights or breaking changes. Check [here](https
  * ESRI shape file reader
  * Polyline, Polygon and Marker optimizations
 
+## 6.0.1
+
+ * fixes a critical bug with the Folder overlay class not rendering items in the folder.
 
 ## 6.0.0
   
