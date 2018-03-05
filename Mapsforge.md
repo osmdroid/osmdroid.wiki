@@ -22,7 +22,18 @@ MapsForge code is LGPLv3. osmdroid's adapter for mapsforge is ASF 2.0.
 
 This is pretty basic. The maps forge adapter is published to Maven Central as an Android Archive (.aar) file. Add the following under `dependencies` in your `gradle.build` file.
 
-`compile "org.osmdroid:osmdroid-mapsforge:<VERSION>"`
+`compile "org.osmdroid:osmdroid-mapsforge:<VERSION>@aar"`
+
+(currently <VERSION>=6.0.1)
+
+You will also have to add the following dependencies: 
+
+`compile 'org.mapsforge:mapsforge-map-android:<MapsForge VERSION>'`
+`compile 'org.mapsforge:mapsforge-map:<MapsForge VERSION>'`
+`compile 'org.mapsforge:mapsforge-themes:<MapsForge VERSION>'`
+
+(currently <MapsForge VERSION>=0.8.0)
+
 
 The minimum API level required by MapsForge is API 10.
 
@@ -30,13 +41,17 @@ The minimum API level required by MapsForge is API 10.
 
 ```java
 
+//super important to configure some of the mapsforge settings first in your activity onCreate:
+MapsForgeTileSource.createInstance(this.getApplication());
+
+//
 File[] maps = null;  //TODO scan/prompt for map files (.map)
 
-//null is ok here, uses the default rendering theme if it's not set
-XmlRenderTheme theme = null;
+XmlRenderTheme theme = null; //null is ok here, uses the default rendering theme if it's not set
 try {
 //this file should be picked up by the mapsforge dependencies
 	theme = new AssetsRenderTheme(getContext().getApplicationContext(), "renderthemes/", "rendertheme-v4.xml");
+	//alternative: theme = new ExternalRenderTheme(userDefinedRenderingFile);
 } catch (Exception ex) {
 	ex.printStackTrace();
 }
