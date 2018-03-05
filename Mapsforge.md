@@ -28,9 +28,11 @@ This is pretty basic. The maps forge adapter is published to Maven Central as an
 
 You will also have to add the following dependencies: 
 
-`compile 'org.mapsforge:mapsforge-map-android:<MapsForge VERSION>'`
-`compile 'org.mapsforge:mapsforge-map:<MapsForge VERSION>'`
-`compile 'org.mapsforge:mapsforge-themes:<MapsForge VERSION>'`
+```
+compile 'org.mapsforge:mapsforge-map-android:<MapsForge VERSION>'
+compile 'org.mapsforge:mapsforge-map:<MapsForge VERSION>'
+compile 'org.mapsforge:mapsforge-themes:<MapsForge VERSION>'
+```
 
 (currently <MapsForge VERSION>=0.8.0)
 
