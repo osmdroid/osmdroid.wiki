@@ -36,7 +36,7 @@ Projects using osmdroid jar/aar
 * [OSMNavigator](https://github.com/MKergall/osmbonuspack/wiki/OSMNavigator)
 * [Dragobrat](https://play.google.com/store/apps/details?id=org.dragobrat)
 * [GeoTrack : GPS tracker for Image geolocation](https://play.google.com/store/apps/details?id=com.panaustik.geotrack)
-* [Badge(r)s : location the light based game](https://play.google.com/store/apps/details?id=de.spieleck.app.badgers) -- added here and maintained by [InI4](https://github.com/InI4)
+* [Badge(r)s : location the light based game](https://play.google.com/store/apps/details?id=de.spieleck.app.badgers) -- added here and maintained by [InI4](https://github.com/InI4), https://www.badge-r-s.de
 
 Projects using a copy of osmdroid source
 
