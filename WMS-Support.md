@@ -17,7 +17,7 @@ It's not perfect and will not work with many use cases.
 ## What's supported and what's not?
 
 Server's we have tested against
- - Geoserver, works in most cases
+ - Geoserver, works in most cases (WMS Version 1.1.1)
  - NASA's endpoints, most do NOT work.
 
 The following coordinate/spatial reference systems (CRS/SRS) are supported
