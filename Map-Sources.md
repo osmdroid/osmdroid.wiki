@@ -4,17 +4,17 @@ This document is all about Map Sources, Tile loading, caching, offline setups an
 
 # Map Projections
 
-What map projection does osmdroid use and or support? There are tons of map projections out there. The important part to know is that osmdroid is based on Open Street Maps, which currently uses the EPSG:3857 projection. 
+What map projection does osmdroid use and or support? There are tons of map projections out there. The important part to know is that osmdroid is based on OpenStreetMap, which currently uses the EPSG:3857 projection. 
 
 It is possible to support different projections with osmdroid, but you'll either need to preprocess the imagery (convert it) or use a WMS based product like http://geoserver.org/ in conjunction with MOBAC to prepare offline tile packages. It may also be possible to add WMS support to osmdroid.
 
 
-Related source material from Open Street Maps
+Related source material from OpenStreetMap
 http://wiki.openstreetmap.org/wiki/Perl/Projected_version_of_an_OSM_extract
 
 # What map tile numbering system does osmdroid support?
 
- * ZXY - osmdroid is based on Open Street Maps, which uses something called the "Slippy Map Format". It's the same format used by many of the common map providers. Most online tile sources use the Zoom/X/Y URL format where X and Y are integer coordinates based on dividing the entire map into quadrants. This is the natively supported format for osmdroid.
+ * ZXY - osmdroid is based on OpenStreetMap, which uses something called the "Slippy Map Format". It's the same format used by many of the common map providers. Most online tile sources use the Zoom/X/Y URL format where X and Y are integer coordinates based on dividing the entire map into quadrants. This is the natively supported format for osmdroid.
 
  * ZYX - Some map tile servers, such as some ESRI based products, use the Zoom/Y/X URL format. Since it's trivial to convert to ZXY, support for this format is easy to setup on osmdroid. We currently have at least one map source that uses this mechanism (see USGS maps).
 
@@ -147,7 +147,7 @@ osmdroid comes with a few map sources preconfigured for you to use. Usage access
 
 **For the most up to date information, see [TileSourceFactory](https://github.com/osmdroid/osmdroid/blob/master/osmdroid-android/src/main/java/org/osmdroid/tileprovider/tilesource/TileSourceFactory.java)**
 
-## Mapnik (aka Open Street Maps)
+## Mapnik (aka OpenStreetMap's "standard" style, more commonly called "OSM Carto")
 
 Required Java dependencies
  - osmdroid-android
