@@ -10,7 +10,7 @@ It is possible to support different projections with osmdroid, but you'll either
 
 
 Related source material from OpenStreetMap
-http://wiki.openstreetmap.org/wiki/Perl/Projected_version_of_an_OSM_extract
+https://wiki.openstreetmap.org/wiki/A_projected_version_of_an_OSM_extract
 
 # What map tile numbering system does osmdroid support?
 
