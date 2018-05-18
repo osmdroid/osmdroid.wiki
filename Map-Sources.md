@@ -210,7 +210,7 @@ Under manifest/application
 
 
 
-## Cloud made
+## Cloudmade
 
 Required Java dependencies
  - osmdroid-android
@@ -231,7 +231,7 @@ mMapView.setTileSource(tileSource);
 ````
 
 
-## Map Box
+## Mapbox
 
 Note: This was updated with v5.3
 
