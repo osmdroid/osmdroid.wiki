@@ -260,9 +260,11 @@ mMapView.getOverlays().add(this.mRotationGestureOverlay);
 ## How to add Map Scale bar overlay
 
 ````java
-mScaleBarOverlay = new ScaleBarOverlay(context);
+final Context context = this.getActivity();
+final DisplayMetrics dm = context.getResources().getDisplayMetrics();
+mScaleBarOverlay = new ScaleBarOverlay(mMapView);
 mScaleBarOverlay.setCentred(true);
-//play around with these values to get the location on screen in the right place for your applicatio
+//play around with these values to get the location on screen in the right place for your application
 mScaleBarOverlay.setScaleBarOffset(dm.widthPixels / 2, 10);
 mMapView.getOverlays().add(this.mScaleBarOverlay);
 ````
