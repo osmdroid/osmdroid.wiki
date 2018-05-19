@@ -70,6 +70,17 @@ mMapView = new MapView(context, 256, new DefaultResourceProxyImpl(context), tile
 
 
 ## Using a different Tile Source
+Here's an example to display the "Humanitarian" tiles as seen at OpenStreetMap.org:
+```java
+// Create a custom tile source
+final ITileSource tileSource = new XYTileSource( "HOT", 1, 20, 256, ".png",
+         new String[] {
+               "http://a.tile.openstreetmap.fr/",
+	       "http://b.tile.openstreetmap.fr/",
+	       "http://c.tile.openstreetmap.fr/" },"© OpenStreetMap contributors");
+        map.setTileSource(tileSource);
+```
+
 osmdroid comes with a bunch of tile sources preprogrammed for sources available on the internet. Some require API keys or additional information due to usage restrictions, developers accounts, pay schemes, etc. The following example will show you how to switch tile sources at runtime.
 
 To set to USGS satellite:
