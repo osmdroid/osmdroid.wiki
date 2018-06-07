@@ -108,7 +108,7 @@ mMapView.setTileSource(new OnlineTileSourceBase("USGS Topo", ResourceProxy.strin
           });
 ````
 
-osmdroid version >= 5
+osmdroid version >= 5 and < 6
 
 ````
 mMapView.setTileSource(new OnlineTileSourceBase("USGS Topo", 0, 18, 256, "", 
@@ -121,6 +121,21 @@ mMapView.setTileSource(new OnlineTileSourceBase("USGS Topo", 0, 18, 256, "",
           });
 ````
 
+osmdroid version >= 6
+
+````
+mMapView.setTileSource(new OnlineTileSourceBase("USGS Topo", 0, 18, 256, "", 
+               new String[] { "http://basemap.nationalmap.gov/ArcGIS/rest/services/USGSTopo/MapServer/tile/" }) {
+               @Override
+               public String getTileURLString(long pMapTileIndex) {
+                    return getBaseUrl()
+                           + MapTileIndex.getZoom(pMapTileIndex)
+                           + "/" + MapTileIndex.getY(pMapTileIndex)
+                           + "/" + MapTileIndex.getX(pMapTileIndex)
+                           + mImageFilenameEnding;
+               }
+          });
+````
 
 
 ## How to adjust the tile cache (in memory)
