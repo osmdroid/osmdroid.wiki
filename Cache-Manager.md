@@ -45,7 +45,7 @@ Now, consider that you need to download this map from level 13 up to level 18. Y
   
 # New methods:
 So the new methods have been added to OSMDroid CacheManager. All added methods take care of the extra tiles downloaded 
-around the GeoPoints list. So the method `extendedBoundsFromGeoPoints(geoPoints)` returns a larger area than the original `BoundingBoxE6.fromGeoPoints(geoPoints)`.
+around the GeoPoints list. So the method `extendedBoundsFromGeoPoints(geoPoints)` returns a larger area than the original `BoundingBox.fromGeoPoints(geoPoints)`.
 
     public int possibleTilesCovered(ArrayList<GeoPoint> geoPoints, final int zoomMin, final int zoomMax);
     
@@ -57,5 +57,5 @@ around the GeoPoints list. So the method `extendedBoundsFromGeoPoints(geoPoints)
 
     public void cleanAreaAsync(Context ctx, ArrayList<GeoPoint> geoPoints, int zoomMin, int zoomMax);
     
-    public BoundingBoxE6 extendedBoundsFromGeoPoints(ArrayList<GeoPoint> geoPoints);
+    public BoundingBox extendedBoundsFromGeoPoints(ArrayList<GeoPoint> geoPoints);
     
