@@ -110,7 +110,7 @@ Then we add default zoom buttons, and ability to zoom with 2 fingers (multi-touc
 We can move the map on a default view point. For this, we need access to the map controller:
 ```java
         IMapController mapController = map.getController();
-        mapController.setZoom(9);
+        mapController.setZoom(9.5);
         GeoPoint startPoint = new GeoPoint(48.8583, 2.2944);
         mapController.setCenter(startPoint);
 ```
