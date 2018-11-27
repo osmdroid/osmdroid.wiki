@@ -26,8 +26,8 @@ You have now completed all steps to compile osmdroid using Maven
 ## Building with Gradle
  * Checkout the osmdroid source from git to a local folder.
    * `git clone https://github.com/osmdroid/osmdroid.git`
- * Navigate to the osmdroid folder and run the command **gradlew clean install**. This will also install to your local maven repository.
- * To run tests against a device or avd, run **gradlew cC**
+ * Navigate to the osmdroid folder and run the command **./gradlew clean install**. This will also install to your local maven repository.
+ * To run tests against a device or avd, run **./gradlew cC**
 
 You have now completed all steps to compile osmdroid using Gradle
 
