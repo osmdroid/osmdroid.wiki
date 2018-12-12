@@ -1,4 +1,4 @@
-This document has the definitive guide for using osmdroid without a network connection.
+This document is the definitive guide for using osmdroid without a network connection.
 
 # What are the supported storage formats?
 
@@ -8,6 +8,7 @@ osmdroid provides out of the box support for several different types of offline 
  * osmdroid ZIP
  * MBTiles
  * GEMF
+ * [Mapsforge](Mapsforge)
  * GeoPackage (still under development)
 
 # How can I create an offline storage archive?
@@ -88,10 +89,6 @@ In both of these cases the name of the map source becomes encoded in the databas
 MOBAC imposes a limit on the number of tiles to download in one shot. This can be overcome by altering the source code. 
 
 MOBAC, especially with huge tile sets, can be a memory hog. It's algorithms from at least 1.8 to at least the 1.9.x releases caches as much as possible in memory until it hits the JVM ceiling, then does batch inserts into sqlite. While this is the way to make SQLite inserts as fast as possible, it can lead to stability issues with MOBAC.
-
-## OSMBonusPack
-
-[OSMBonusPack](https://github.com/MKergall/osmbonuspack) is an addon Android library for osmdroid that has the ability to download and cache map tiles on device. See the [CacheManager](https://github.com/MKergall/osmbonuspack/blob/master/OSMBonusPack/src/main/java/org/osmdroid/bonuspack/cachemanager/CacheManager.java)
 
 # What legal things do I need to know?
 
