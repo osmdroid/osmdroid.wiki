@@ -9,7 +9,7 @@ osmdroid-thirdparty jar requires org.json:json, google maps, google play service
 
 ## Version 5.0 and newer
 
-None for the osmdroid-android jar. osmdroid-thirdparty aar requires org.json:json, google maps, google play services, and the android support compatv4 libraries
+None for the osmdroid-android aar. osmdroid-thirdparty aar requires org.json:json, google maps, google play services, and the android support compatv4 libraries
  
 
 # Manifest additions
