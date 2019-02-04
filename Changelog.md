@@ -9,6 +9,9 @@ This list only includes major highlights or breaking changes. Check [here](https
  * ESRI shape file reader
  * Polyline, Polygon and Marker optimizations
 
+## 6.0.3
+TODO
+
 ## 6.0.2
 
  * support for custom projections
