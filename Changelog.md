@@ -10,7 +10,9 @@ This list only includes major highlights or breaking changes. Check [here](https
  * Polyline, Polygon and Marker optimizations
 
 ## 6.0.3
-TODO
+
+ * Replacement of the built-in zoom buttons
+ * various bug fixes and performance improvements (32 issues/prs)
 
 ## 6.0.2
 
