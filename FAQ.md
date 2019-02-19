@@ -1,6 +1,29 @@
 # FAQ
 
-## Map tiles dont seem to load in my application
+## I try to set the zoom and center of my `MapView` in `Activity.onCreate` or `Fragment.onCreateView` but it doesn't seem to work
+
+At this stage of the lifecycle, the `MapView` is not 100% initialized yet; it may not even have a width or a height.
+The correct way is to use the `View.post` syntax:
+````java
+@Override
+public void onCreate(Bundle savedInstanceState) {
+	super.onCreate(savedInstanceState);
+
+// ...
+	mMapView = (MapView) findViewById(R.id.map);
+
+	mMapView.post(
+		new Runnable() {
+			@Override
+			public void run() {
+				mMapView.zoomToBoundingBox(new BoundingBox(48, -2, 46, 5), false);
+			}
+		}
+	);
+}
+````
+
+## Map tiles don't seem to load in my application
 
 Update: as of v5.6 this should never be an issue. On the first load of the app with osmdroid, the largest writable partition is auto selected (even with permission denial) so the caching of tiles that were downloaded should function in all conditions. That said, you, as the app developer, would probably want to give your users the option to put the cache elsewhere. See the [Update Guide] for more details and the sample app.
 
