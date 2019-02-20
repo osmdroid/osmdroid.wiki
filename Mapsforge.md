@@ -69,8 +69,13 @@ mMapView.setTileProvider(forge);
 //since we have no idea what will be on the
 //user's device and what geographic area it is, this will attempt to center the map
 //on whatever the map data provides
-mMapView.getController().setZoom(fromFiles.getMinimumZoomLevel());
-mMapView.zoomToBoundingBox(fromFiles.getBoundsOsmdroid(), true);
+mMapView.post(
+        new Runnable() {
+            @Override
+            public void run() {
+                mMapView.zoomToBoundingBox(fromFiles.getBoundsOsmdroid(), false);
+            }
+        });
 ```
 
 ### Lifecycle/resource management issues
