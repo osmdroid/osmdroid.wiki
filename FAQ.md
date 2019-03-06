@@ -1,5 +1,29 @@
 # FAQ
 
+## I cannot see the map tiles on my Android 9+
+
+It might be because in Android 9+, http (and not httpS) URLs are not permitted by default, and some tile providers don't have https URLs.
+You therefore have to whitelist the URLs of the tile providers you're using.
+
+Create a file named `network_security_config.xml` in `res/xml`, and configure here the sites to be whitelisted:
+````xml
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">openptmap.org</domain>
+    </domain-config>
+</network-security-config>
+````
+
+In `AndroidManifest.xml`, add a reference to the new `network_security_config.xml` file:
+````xml
+<application
+        android:icon="@drawable/icon"
+        android:networkSecurityConfig="@xml/network_security_config"
+...
+	/>
+````
+
 ## I try to set the zoom and center of my `MapView` in `Activity.onCreate` or `Fragment.onCreateView` but it doesn't seem to work
 
 At this stage of the lifecycle, the `MapView` is not 100% initialized yet; it may not even have a width or a height.
