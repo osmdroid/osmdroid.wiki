@@ -1,5 +1,19 @@
 # FAQ
 
+## I cannot see the map tiles (default tile provider: MAPNIK)
+
+It can be because for some reason the user agent isn't set properly.
+
+OSM / MAPNIK demand the user agent to have a meaningful value - like, the package name of your app.
+By default, the user agent is supposedly _initialized_ to `context.getPackageName()` (cf. [`DefaultConfigurationProvider`](https://github.com/osmdroid/osmdroid/blob/master/osmdroid-android/src/main/java/org/osmdroid/config/DefaultConfigurationProvider.java#L311)).
+
+If you skipped some steps in the tutorial, perhaps your user agent is not correctly set, which will cause the rejection by OSM of your tile download requests and therefore an empty map.
+
+The solution is to give a correct value to your user agent:
+````java
+Configuration.getInstance().setUserAgentValue(context.getPackageName());
+````
+
 ## I cannot see the map tiles on my Android 9+
 
 It might be because in Android 9+, http (and not httpS) URLs are not permitted by default, and some tile providers don't have https URLs.
