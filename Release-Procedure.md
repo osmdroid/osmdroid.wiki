@@ -52,6 +52,8 @@ Output zip is at osmdroid-dist/build/distributions/
 
 ## Publish APK to Google Play
 
+[https://play.google.com/apps/publish/](https://play.google.com/apps/publish/)
+
 Output APK is at OpenStreetMapViewer\build\outputs\apk\OpenStreetMapViewer-{version}-release.apk
 
 ## Push the site changes
