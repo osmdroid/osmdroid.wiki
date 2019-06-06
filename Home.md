@@ -49,5 +49,5 @@ Chances are good that you want to get a map up and running in your app as soon a
 
  * [Developer Guidelines](Developer-Guidelines)
  * [How to build osmdroid from source](How-to-build-osmdroid-from-source)
- * [Debbuging osmdroid](Debugging-osmdroid)
+ * [Debugging osmdroid](Debugging-osmdroid)
  * [Release Procedure](Release-Procedure)
