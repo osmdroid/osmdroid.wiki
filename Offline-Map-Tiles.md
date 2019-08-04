@@ -74,7 +74,7 @@ In both of these cases the name of the map source becomes encoded in the databas
     super.onCreate(savedInstanceState);
     setContentView(R.layout.activity_main);
     map = (MapView) findViewById(R.id.map);
-    map.setTileSource(new XYTileSource("YOUR MAP SOURCE", 0, 18, 256, ".jpg", new String[] {}));
+    map.setTileSource(new XYTileSource("YOUR MAP SOURCE", 0, 18, 256, ".jpg", new String[] {""}));
     //....
     map.setUseDataConnection(false); //optional, but a good way to prevent loading from the network and test your zip loading. 
     IMapController mapController = map.getController();
@@ -161,7 +161,7 @@ mapView.setTileSource(new XYTileSource(
         MAXZOOM,
         TILESIZE (256 is the normal one),
         ".jpg",
-        new String[]{}
+        new String[]{""}
 ));
 ````
 
