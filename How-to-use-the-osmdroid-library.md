@@ -342,3 +342,28 @@ Related tickets:
  - https://github.com/osmdroid/osmdroid/issues/588
  - https://github.com/osmdroid/osmdroid/issues/568
  - https://github.com/osmdroid/osmdroid/issues/779
+
+## ESRI Shape File support
+
+Add in version 6.1.3, a support library is available that can read ESRI shape files, specifically shape and metadata files. 
+
+- not all shape file formats are supported, such as 3d shapes.
+- the code in this library, and the dependency are asf/mit compatible. no gpl issues
+
+To use this, add this to your gradle build file:
+
+    compile 'org.osmdroid:osmdroid-shape:VERSION'
+
+java
+
+    List<Overlay>  folder = ShapeConverter.convert(mMapView, new File(myshape));
+    mMapView.getOverlayManager().addAll(folder);
+    mMapView.invalidate();
+
+Where `myshape` is a .shp file somewhere on the drive.
+If other metadata is present, it is appended to the description information for the converted item. Output is one of:
+
+- Marker
+- Polyline
+- Polygon
+
