@@ -69,19 +69,22 @@ The bubble can be customized with your own layouts too
 The marker class can render a simple text label for icons without an icon. This is an opt in feature and is global. It is super useful for certain KML scenarios (osmbonuspack required for KML parsing).
 
 ```java
-//enables this opt in feature
-Marker.ENABLE_TEXT_LABELS_WHEN_NO_IMAGE = true;
-//build the marker
 Marker m = new Marker(mapView);
-m.setTextLabelBackgroundColor(backgroundColor);
-m.setTextLabelFontSize(fontSizeDp);
-m.setTextLabelForegroundColor(fontColor);
-m.setTitle("hello world");
-//must set the icon to null last
-m.setIcon(null);
 m.setPosition(new GeoPoint(0d,0d));
-map.getOverlays().add(m);
+m.setTextLabelBackgroundColor(
+    Color.TRANSPARENT
+);
+m.setTextLabelForegroundColor(
+    Color.RED
+);
+m.setTextLabelFontSize(40);
+m.setTextIcon("text");
+m.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_TOP);
+mapView.getOverlays()
+    .add(m);
 ```
+
+> Notice: Must set color and font size before `setTextIcon`, set anchor after `setTextIcon`.
 
 Easy place to see this in action? The LatLonGridLineOverlay
 
