@@ -2,6 +2,8 @@
 
 ## Pre-release steps
 
+Check the osmdroidbugs gmail account for any crash logs, review and fix if possible.
+
 Edit gradle.properties and update the version information :
  - pom.version (usually just remove SNAPSHOT)
  - android.versionCode (it’s probably already okay)
