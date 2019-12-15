@@ -40,24 +40,49 @@ In `AndroidManifest.xml`, add a reference to the new `network_security_config.xm
 
 ## I try to set the zoom and center of my `MapView` in `Activity.onCreate` or `Fragment.onCreateView` but it doesn't seem to work
 
-At this stage of the lifecycle, the `MapView` is not 100% initialized yet; it may not even have a width or a height.
-The correct way is to use the `View.post` syntax:
+At this stage of the lifecycle, the `MapView` is not 100% initialized yet; it may not even have a width or a height. The correct way is to use the `View.post` syntax.
+
+### For Activities
 ````java
 @Override
 public void onCreate(Bundle savedInstanceState) {
-	super.onCreate(savedInstanceState);
+    super.onCreate(savedInstanceState);
 
-// ...
-	mMapView = (MapView) findViewById(R.id.map);
+    // ...
+    mMapView = (MapView) findViewById(R.id.map);
 
-	mMapView.post(
-		new Runnable() {
-			@Override
-			public void run() {
-				mMapView.zoomToBoundingBox(new BoundingBox(48, -2, 46, 5), false);
-			}
-		}
-	);
+    mMapView.post(
+        new Runnable() {
+	    @Override
+	    public void run() {
+	        mMapView.zoomToBoundingBox(new BoundingBox(48, -2, 46, 5), false);
+	    }
+    });
+}
+````
+
+### For Fragments
+For Fragments you should put your own map manipulation code into the function `onViewCreated()`.
+
+````java
+@Override
+public View onCreateView(LayoutInflater inflater, ViewGroup parent, Bundle savedInstanceState) {
+    // just the inflate code
+    return inflater.inflate(R.layout.your_fragment, parent, false);
+}
+
+@Override
+public void onViewCreated(View view, Bundle savedInstanceState) {
+    // put your own code here
+    mMapView = (MapView) getActivity().findViewById(R.id.map);
+    mMapView.post(
+            new Runnable() {
+                @Override
+                public void run() {
+                    mMapView.zoomToBoundingBox(new BoundingBox(48, -2, 46, 5), false);
+                }
+            }
+    );
 }
 ````
 
