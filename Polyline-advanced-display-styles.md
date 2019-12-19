@@ -7,9 +7,7 @@ Each GeoSegment, as a pair of `GeoPoint`s, can be projected onto the screen in d
 
 The standard way to display a `Polyline` is to use a `Paint`: the same `Paint` will be used to diplay all segments, in a single call of `Canvas.drawLines`.
 
-[WORK IN PROGRESS, cf. #1440]
-
-With the latest developments, we can:
+Since PR #1440, we can:
 * use several Paints for the same Polyline - for instance you can draw a black border if you first use a thick black Paint then a thinner white Paint
 * use a different color/Paint for each GeoSegment, and even a linear gradient of colors
 
