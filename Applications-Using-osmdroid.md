@@ -10,7 +10,7 @@ If you know of any inaccuracies or additions to this page, please add a comment.
 
 Projects using osmdroid jar/aar
 
-* Listick Fake GPS (https://play.google.com/store/apps/details?id=project.listick.fakegps)
+* [Listick Fake GPS](https://play.google.com/store/apps/details?id=project.listick.fakegps) - fake gps app with routing
 * [BoatSpeed](https://play.google.com/store/apps/details?id=de.herberlin.boatspeed) nautical navigation and tracking
 * MySpeed
 * Open Avation Maps
