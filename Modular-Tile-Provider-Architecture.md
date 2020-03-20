@@ -1,6 +1,6 @@
 # Modular Tile Provider Architecture
 
-Note: This article has a number of UML diagrams that were generated during the site generation process circa Oct 2017. They may be out of date or inaccurate. For the most up to date graphs, see the osmdroid javadocs.
+Note: This article has a number of UML diagrams that were generated during the site generation process circa Oct 2017. They may be out of date or inaccurate. For the most up to date graphs, see the [osmdroid javadocs](http://osmdroid.github.io/osmdroid/Modular-Tile-Provider-Architecture.html).
 
 ## Introduction
 
