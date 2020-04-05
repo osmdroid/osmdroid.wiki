@@ -90,6 +90,28 @@ Easy place to see this in action? The LatLonGridLineOverlay
 
 ![](https://github.com/osmdroid/osmdroid/raw/master/src/site/images/latlon.png)
 
+
+#### Make marker stay at the center
+
+Note that this just work while scrolling manually. If anyone has a better idea feel free to update it
+
+```java
+Overlay mOverlay = new Overlay() {
+
+    @Override
+    public boolean onScroll(MotionEvent pEvent1, MotionEvent pEvent2, float pDistanceX, float pDistanceY, MapView pMapView) {
+
+        marker.setPosition(new GeoPoint((float) pMapView.getMapCenter().getLatitude(),
+                (float) pMapView.getMapCenter().getLongitude()));
+
+        return super.onScroll(pEvent1, pEvent2, pDistanceX, pDistanceY, pMapView);
+    }
+};
+
+map.getOverlays().add(mOverlay);
+```
+
+
 ### Fast Overlay
 
 The fast overlay is great if you have a huge number points to render and they all share the same icon. It is optimized to render over 100k points, however performance will vary based on hardware.
