@@ -31,9 +31,7 @@ If you are only using parts of the library, you can adjust the permissions accor
 **Android 6.0+ devices require you have to check for "dangerous" permissions at runtime.**  
 osmdroid requires the following dangerous permissions:  
 `WRITE_EXTERNAL_STORAGE and ACCESS_COARSE_LOCATION/ACCESS_FINE_LOCATION.`  
-See [OpenStreetMapViewer's implementation](https://github.com/osmdroid/osmdroid/blob/master/OpenStreetMapViewer/src/main/java/org/osmdroid/MainActivity.java#L83)
-or [Google Documentation on Permissions](https://developer.android.com/training/permissions/requesting.html)
-
+See `MainActivity.java` below for reference.
 
 ## Layout
 Create a "src/main/res/layouts/main.xml" layout like this one. With Android Studio, it probably created one already. The default is called "src/main/res/layouts/activity_main.xml":
