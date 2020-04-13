@@ -187,8 +187,8 @@ map.getOverlayManager().add(line);
 List<GeoPoint> geoPoints = new ArrayList<>();
 //add your points here
 Polygon polygon = new Polygon();    //see note below
-polygon.setFillColor(Color.argb(75, 255,0,0));
-geoPoints.add(geoPoints.get(0));    //forces the loop to close
+geoPoints.add(geoPoints.get(0));    //forces the loop to close(connect last point to first point)
+polygon.getFillPaint().setColor(Color.parseColor("#1EFFE70E")); //set fill color
 polygon.setPoints(geoPoints);
 polygon.setTitle("A sample polygon");
 
