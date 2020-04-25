@@ -40,7 +40,7 @@ final IRegisterReceiver registerReceiver = new SimpleRegisterReceiver(applicatio
 
 // Create a custom tile source
 final ITileSource tileSource = new XYTileSource(
-    "Mapnik", ResourceProxy.string.mapnik, 1, 18, 256, ".png", "http://tile.openstreetmap.org/");
+    "Mapnik", 1, 18, 256, ".png", "http://tile.openstreetmap.org/");
 
 // Create a file cache modular provider
 final TileWriter tileWriter = new TileWriter();
@@ -63,7 +63,7 @@ final MapTileProviderArray tileProviderArray = new MapTileProviderArray(
         fileSystemProvider, fileArchiveProvider, downloaderProvider });
 
 // Create the mapview with the custom tile provider array
-mMapView = new MapView(context, 256, new DefaultResourceProxyImpl(context), tileProviderArray);
+mMapView = new MapView(context, 256, context, tileProviderArray);
 ```
 
 
@@ -98,7 +98,7 @@ To set to a custom map server/tile source. In this case, we are using the USGS T
 osmdroid version <= 4.3
 
 ````
-mMapView.setTileSource(new OnlineTileSourceBase("USGS Topo", ResourceProxy.string.custom, 0, 18, 256, "", 
+mMapView.setTileSource(new OnlineTileSourceBase("USGS Topo", 0, 18, 256, "", 
                new String[] { "http://basemap.nationalmap.gov/ArcGIS/rest/services/USGSTopo/MapServer/tile/" }) {
                @Override
                public String getTileURLString(MapTile aTile) {
