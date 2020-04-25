@@ -38,10 +38,13 @@ dependencies {
 ```
 
 # osmdroid-third-party (google maps)
+
+NOTICE: This library is no longer maintained. It is still in the source code repo but we no longer publish release artifacts for it. The last release version of it is 6.0.1. The most capabilities was moved into osmdroid-android. This library only contains a Google Maps API abstraction which no longer works due to changes made by Google. 
+
 osmdroid also has an optional library to provide additional features of 3rd party organizations.
 
 ```groovy
 dependencies {
-    implementation 'org.osmdroid:osmdroid-third-party:(INSERT_VERSION_HERE)'
+    implementation 'org.osmdroid:osmdroid-third-party:6.0.1'
 }
 ```
