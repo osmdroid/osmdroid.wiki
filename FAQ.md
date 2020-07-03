@@ -41,6 +41,7 @@ In `AndroidManifest.xml`, add a reference to the new `network_security_config.xm
 ## I try to set the zoom and center of my `MapView` in `Activity.onCreate` or `Fragment.onCreateView` but it doesn't seem to work
 
 At this stage of the lifecycle, the `MapView` is not 100% initialized yet; it may not even have a width or a height. The correct way is to use the `View.post` syntax.
+It's generally a good practice to try the `post` syntax when confronted with a bad positioning issue at init time. (e.g. [issue #608](https://github.com/osmdroid/osmdroid/issues/608))
 
 ### For Activities
 ````java
