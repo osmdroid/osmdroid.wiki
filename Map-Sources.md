@@ -281,7 +281,7 @@ tileSource.retrieveAccessToken(context);
 tileSource.retrieveMapBoxMapId(context);
 //option 2, provide them programmatically
 tileSource.setAccessToken(context);
-tileSource.setMapBoxMapId(context);
+tileSource.setMapboxMapid(context);
 mMapView.setTileSource(tileSource);
 ````
 ## USGS Topo
