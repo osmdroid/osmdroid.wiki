@@ -35,7 +35,7 @@ android.signingConfigs.release.keyPassword=***
 
 ```
 ./gradlew clean
-./gradlew install -Pprofile=ci
+./gradlew --rerun-tasks install -Pprofile=ci
 ./gradlew publishArtifacts -Pprofile=sources,javadoc
 ./gradlew cC
 ./gradlew site
