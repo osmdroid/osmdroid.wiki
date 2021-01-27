@@ -48,7 +48,7 @@ The Marker overlay was generously donated to osmdroid from [osmdroidbonuspack](h
 ```
 Marker startMarker = new Marker(map);
 startMarker.setPosition(startPoint);
-startMarker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM);
+startMarker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER);
 map.getOverlays().add(startMarker);
 ```
 
