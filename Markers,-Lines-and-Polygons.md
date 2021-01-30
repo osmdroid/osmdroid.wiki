@@ -51,6 +51,7 @@ startMarker.setPosition(startPoint);
 startMarker.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER);
 map.getOverlays().add(startMarker);
 ```
+`setAnchor` is used for specifying the logical point of the image that the location represents. For pushpin style icons, bottom center, is usually what you want. Crosshair or other similar icons center, center may be what you want. Of course, you can specify whatever you need you so that the icon provide an accurate representation of the location.
 
 Clicking on it opens an empty cartoon-bubble.
 
