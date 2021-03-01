@@ -239,7 +239,7 @@ mScaleBarOverlay = new ScaleBarOverlay(mMapView);
 mScaleBarOverlay.setCentred(true);
 //play around with these values to get the location on screen in the right place for your application
 mScaleBarOverlay.setScaleBarOffset(dm.widthPixels / 2, 10);
-mMapView.getOverlays().add(this.mScaleBarOverlay);
+mMapView.overlays.add(this.mScaleBarOverlay);
 ````
 
 ## How to add the built-in Minimap
