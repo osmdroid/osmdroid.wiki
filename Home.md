@@ -13,7 +13,8 @@ Chances are good that you want to get a map up and running in your app as soon a
 
 
 ## Usage Guides
- * [How to use the osmdroid library](How-to-use-the-osmdroid-library)
+### Java
+ * [How to use the osmdroid library (Java)](How-to-use-the-osmdroid-library-(Java))
  * [Markers, Lines and Polygons](Markers,-Lines-and-Polygons)
  * [Geopackage](Geopackage-Support)
  * [Cache Manager](Cache-Manager)
@@ -22,6 +23,10 @@ Chances are good that you want to get a map up and running in your app as soon a
  * [osmdroid thirdparty](osmdroid-thirdparty)
  * [MapsForge](Mapsforge)
  * [Ground Overlay](Ground-Overlay)
+
+### Kotlin
+ * [How to use the osmdroid library (Kotlin)](https://github.com/osmdroid/osmdroid/wiki/How-to-use-the-osmdroid-library-(Kotlin))
+
 
 ## Upgrades and Changes
  * [Upgrade Guide](Upgrade-Guide)
