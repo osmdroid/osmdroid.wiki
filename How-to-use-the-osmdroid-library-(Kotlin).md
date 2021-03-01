@@ -1,6 +1,9 @@
 
 ---
 # "Hello osmdroid World"
+
+**This page is a kotlin adaptation of the original page. It is incomplete**.
+
 osmdroid's MapView is basically a replacement for Google's MapView class. 
 First of all, create your Android project, and follow [HowToMaven](How-to-include-OsmDroid-in-a-Maven-Android-project) if you're using Maven, or follow [HowToGradle](How-to-add-the-osmdroid-library-via-Gradle) if you're using Gradle/Android Studio. This will help you get the binaries for osmdroid included in your project. 
 
