@@ -92,8 +92,7 @@ class MainActivity : AppCompatActivity() {
         map.setTileSource(TileSourceFactory.MAPNIK);
 
 
-    @Override
-    public void onResume() {
+    override fun onResume() {
         super.onResume();
         //this will refresh the osmdroid configuration on resuming.
         //if you make changes to the configuration, use 
@@ -102,8 +101,7 @@ class MainActivity : AppCompatActivity() {
         map.onResume(); //needed for compass, my location overlays, v6.0.0 and up
     }
 
-    @Override
-    public void onPause() {
+    override fun onPause() {
         super.onPause();
         //this will refresh the osmdroid configuration on resuming.
         //if you make changes to the configuration, use 
@@ -112,8 +110,7 @@ class MainActivity : AppCompatActivity() {
         map.onPause();  //needed for compass, my location overlays, v6.0.0 and up
     }
 
-    @Override
-    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
+    override fun onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         ArrayList<String> permissionsToRequest = new ArrayList<>();
         for (int i = 0; i < grantResults.length; i++) {
             permissionsToRequest.add(permissions[i]);
@@ -126,7 +123,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private void requestPermissionsIfNecessary(String[] permissions) {
+    private fun requestPermissionsIfNecessary(String[] permissions) {
         ArrayList<String> permissionsToRequest = new ArrayList<>();
         for (String permission : permissions) {
              if (ContextCompat.checkSelfPermission(this, permission)
@@ -235,39 +232,40 @@ map.overlys.add(rotationGestureOverlay);
 
 ## How to add Map Scale bar overlay
 
-````java
-final Context context = this.getActivity();
-final DisplayMetrics dm = context.getResources().getDisplayMetrics();
-mScaleBarOverlay = new ScaleBarOverlay(mMapView);
-mScaleBarOverlay.setCentred(true);
+````kotlin
+
+// Note, "context" refers to your activity/application context.
+// You can simply do resources.displayMetrics when inside an activity.
+// When you aren't in an activity class, you will need to have passed the context
+// to the non-activity class.
+val dm : DisplayMetrics = context.resources.displayMetrics
+val scaleBarOverlay = ScaleBarOverlay(mapView)
+scaleBarOverlay.setCentred(true)
 //play around with these values to get the location on screen in the right place for your application
 mScaleBarOverlay.setScaleBarOffset(dm.widthPixels / 2, 10);
-mMapView.overlays.add(this.mScaleBarOverlay);
+mMapView.overlays.add(scaleBarOverlay);
 ````
 
 ## How to add the built-in Minimap
 
 ````kotlin
 val minimapOverlay = MinimapOverlay(context, mMapView.tileRequestCompleteHandler);
-mMinimapOverlay.setWidth(dm.widthPixels / 5);
-mMinimapOverlay.setHeight(dm.heightPixels / 5);
+minimapOverlay.setWidth(dm.widthPixels / 5);
+minimapOverlay.setHeight(dm.heightPixels / 5);
 //optionally, you can set the minimap to a different tile source
-//mMinimapOverlay.setTileSource(....);
-map.overlays.add(this.mMinimapOverlay);
+//minimapOverlay.setTileSource(....);
+map.overlays.add(minimapOverlay);
 ````
-
-Version 6.0.0: the above tip is no longer necessary.
-
 
 ## How do I place icons on the map with a click listener?
 
 ````java
 //your items
-val items = new ArrayList<OverlayItem>();
-items.add(OverlayItem("Title", "Description", new GeoPoint(0.0, 0.0))); // Lat/Lon decimal degrees
+val items = ArrayList<OverlayItem>()
+items.add(OverlayItem("Title", "Description", GeoPoint(0.0, 0.0)))
 
 //the overlay
-var mOverlay = ItemizedOverlayWithFocus<OverlayItem>(items, object:ItemizedIconOverlay.OnItemGestureListener<OverlayItem>() {
+var overlay = ItemizedOverlayWithFocus<OverlayItem>(items, object:ItemizedIconOverlay.OnItemGestureListener<OverlayItem>() {
     override fun onItemSingleTapUp(index:Int, item:OverlayItem):Boolean {
         //do something
         return true
@@ -276,9 +274,9 @@ var mOverlay = ItemizedOverlayWithFocus<OverlayItem>(items, object:ItemizedIconO
         return false
     }
 }, context)
-mOverlay.setFocusItemsOnTap(true);
+overlay.setFocusItemsOnTap(true);
 
-mMapView.getOverlays().add(mOverlay);
+mapView.overlays.add(overlay);
 ````
 
 ## How many icons can I put on the map?
@@ -302,13 +300,13 @@ Add in version 6.1.3, a support library is available that can read ESRI shape fi
 
 To use this, add this to your gradle build file:
 
-    compile 'org.osmdroid:osmdroid-shape:VERSION'
+    implementation 'org.osmdroid:osmdroid-shape:VERSION'
 
 java
 
-    List<Overlay>  folder = ShapeConverter.convert(mMapView, new File(myshape));
-    mMapView.getOverlayManager().addAll(folder);
-    mMapView.invalidate();
+    folder: List<Overlay> = ShapeConverter.convert(mapView, File(myshape))
+    mapView.overlayManager.addAll(folder)
+    mapView.invalidate()
 
 Where `myshape` is a .shp file somewhere on the drive.
 If other metadata is present, it is appended to the description information for the converted item. Output is one of:
