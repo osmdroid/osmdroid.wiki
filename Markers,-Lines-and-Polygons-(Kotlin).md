@@ -263,6 +263,13 @@ override fun onClose(item: Any?) {
 }
 ```
 
+Finally, you can set the infowindow of the Marker:
+
+```kotlin
+val infoWindow = MarkerWindow(mapView)
+firstMarker.infoWindow = infoWindow
+```
+
 ## Geospatially referenced Lines and Polygons
 
 osmdroid includes two classes that more or less mirror Google Maps v2 API, the `Polyline` and `Polygon`.
