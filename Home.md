@@ -15,7 +15,7 @@ Chances are good that you want to get a map up and running in your app as soon a
 ## Usage Guides
 ### Java
  * [How to use the osmdroid library (Java)](How-to-use-the-osmdroid-library-(Java))
- * [Markers, Lines and Polygons (Java)](https://github.com/osmdroid/osmdroid/wiki/Markers,-Lines-and-Polygons-(Java))
+ * [Markers, Lines and Polygons (Java)](Markers,-Lines-and-Polygons-(Java))
  * [Geopackage](Geopackage-Support)
  * [Cache Manager](Cache-Manager)
  * [WMS](WMS-Support)
@@ -25,8 +25,8 @@ Chances are good that you want to get a map up and running in your app as soon a
  * [Ground Overlay](Ground-Overlay)
 
 ### Kotlin
- * [How to use the osmdroid library (Kotlin)](https://github.com/osmdroid/osmdroid/wiki/How-to-use-the-osmdroid-library-(Kotlin))
-* [Markers, Lines and Polygons (Kotlin)](https://github.com/osmdroid/osmdroid/wiki/Markers,-Lines-and-Polygons-(Kotlin))
+ * [How to use the osmdroid library (Kotlin)](How-to-use-the-osmdroid-library-(Kotlin))
+* [Markers, Lines and Polygons (Kotlin)](Markers,-Lines-and-Polygons-(Kotlin))
 
 
 ## Upgrades and Changes
