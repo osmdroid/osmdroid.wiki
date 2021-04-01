@@ -302,12 +302,12 @@ To use this, add this to your gradle build file:
 
     implementation 'org.osmdroid:osmdroid-shape:VERSION'
 
-java
-
-    folder: List<Overlay> = ShapeConverter.convert(mapView, File(myshape))
-    mapView.overlayManager.addAll(folder)
-    mapView.invalidate()
-
+In Kotlin
+```kotlin
+folder: List<Overlay> = ShapeConverter.convert(mapView, File(myshape))
+mapView.overlayManager.addAll(folder)
+mapView.invalidate()
+```
 Where `myshape` is a .shp file somewhere on the drive.
 If other metadata is present, it is appended to the description information for the converted item. Output is one of:
 
