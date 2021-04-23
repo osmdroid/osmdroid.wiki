@@ -46,7 +46,7 @@ Create a "src/main/res/layouts/main.xml" layout like this one. With Android Stud
 ```
 
 ## Main Activity
-We now create the main activity (MainActivity.java):
+We now create the main activity (MainActivity.kt):
 
 ```kotlin
 import android.Manifest
@@ -58,6 +58,7 @@ import android.preference.PreferenceManager
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import com.niels_ole.customtileserver.R
 
 import org.osmdroid.config.Configuration.*
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
@@ -66,16 +67,14 @@ import org.osmdroid.views.MapView
 import java.util.ArrayList
 
 class MainActivity : AppCompatActivity() {
-    privat val REQUEST_PERMISSIONS_REQUEST_CODE = 1;
-    private lateinit var map : MapView;  
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
+    private val REQUEST_PERMISSIONS_REQUEST_CODE = 1;
+    private lateinit var map : MapView;
+    override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState);
 
         //handle permissions first, before map is created. not depicted here
 
-        //load/initialize the osmdroid configuration, this can be done 
+        //load/initialize the osmdroid configuration, this can be done
         // This won't work unless you have imported this: org.osmdroid.config.Configuration.*
         getInstance().load(this, PreferenceManager.getDefaultSharedPreferences(this));
         //setting this before the layout is inflated is a good idea
@@ -90,12 +89,12 @@ class MainActivity : AppCompatActivity() {
 
         map = findViewById<MapView>(R.id.map)
         map.setTileSource(TileSourceFactory.MAPNIK);
-
+    }
 
     override fun onResume() {
         super.onResume();
         //this will refresh the osmdroid configuration on resuming.
-        //if you make changes to the configuration, use 
+        //if you make changes to the configuration, use
         //SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         //Configuration.getInstance().load(this, PreferenceManager.getDefaultSharedPreferences(this));
         map.onResume(); //needed for compass, my location overlays, v6.0.0 and up
@@ -104,42 +103,45 @@ class MainActivity : AppCompatActivity() {
     override fun onPause() {
         super.onPause();
         //this will refresh the osmdroid configuration on resuming.
-        //if you make changes to the configuration, use 
+        //if you make changes to the configuration, use
         //SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         //Configuration.getInstance().save(this, prefs);
         map.onPause();  //needed for compass, my location overlays, v6.0.0 and up
     }
 
-    override fun onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
-        ArrayList<String> permissionsToRequest = new ArrayList<>();
-        for (int i = 0; i < grantResults.length; i++) {
+    override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
+        val permissionsToRequest = ArrayList<String>();
+        var i = 0;
+        while (i < grantResults.size) {
             permissionsToRequest.add(permissions[i]);
+            i++;
         }
-        if (permissionsToRequest.size() > 0) {
+        if (permissionsToRequest.size > 0) {
             ActivityCompat.requestPermissions(
-                this,
-                permissionsToRequest.toArray(new String[0]),
-                REQUEST_PERMISSIONS_REQUEST_CODE);
+                    this,
+                    permissionsToRequest.toTypedArray(),
+                    REQUEST_PERMISSIONS_REQUEST_CODE);
         }
     }
 
-    private fun requestPermissionsIfNecessary(String[] permissions) {
+
+    /*private fun requestPermissionsIfNecessary(String[] permissions) {
         ArrayList<String> permissionsToRequest = new ArrayList<>();
         for (String permission : permissions) {
-             if (ContextCompat.checkSelfPermission(this, permission)
-                    != PackageManager.PERMISSION_GRANTED) {
-                // Permission is not granted
-                permissionsToRequest.add(permission);
-            }
-        }
-        if (permissionsToRequest.size() > 0) {
-            ActivityCompat.requestPermissions(
-                this,
-                permissionsToRequest.toArray(new String[0]),
-                REQUEST_PERMISSIONS_REQUEST_CODE);
+        if (ContextCompat.checkSelfPermission(this, permission)
+                != PackageManager.PERMISSION_GRANTED) {
+            // Permission is not granted
+            permissionsToRequest.add(permission);
         }
     }
-}
+        if (permissionsToRequest.size() > 0) {
+            ActivityCompat.requestPermissions(
+                    this,
+                    permissionsToRequest.toArray(new String[0]),
+                    REQUEST_PERMISSIONS_REQUEST_CODE);
+        }
+    }*/
+    }
 ```
 
 And that's enough to give it a try, and see the world map. 
