@@ -1,1 +1,1 @@
-afdafdq
+I guess this page should be protected.
