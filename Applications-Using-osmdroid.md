@@ -40,6 +40,7 @@ Projects using osmdroid jar/aar
 * [GeoTrack : GPS tracker for Image geolocation](https://play.google.com/store/apps/details?id=com.panaustik.geotrack)
 * [Badge(r)s : the light location based game](https://play.google.com/store/apps/details?id=de.spieleck.app.badgers) -- maintained by [InI4](https://github.com/InI4), https://www.badge-r-s.de
 * [GoldenEye: A car driving app in Finland](https://play.google.com/store/apps/details?id=com.telkka)
+* [Geotransformer Mobile](https://play.google.com/store/apps/details?id=de.mchme.geotransformer)
 
 Projects using a copy of osmdroid source
 
