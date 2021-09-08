@@ -1,5 +1,3 @@
-# Taking Snapshot of Maps
-
 Snapshots of maps can be taken using the [MapSnapshot](https://osmdroid.github.io/osmdroid/javadocs/osmdroid-android/debug/org/osmdroid/views/drawing/MapSnapshot.html) object.
 
 The various flags available for configuring are:
