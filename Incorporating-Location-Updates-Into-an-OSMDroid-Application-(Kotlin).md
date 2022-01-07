@@ -21,6 +21,26 @@ different buttons below it.
 
 # High-Level Description of Application
 
+The project is an application that primarily shows the map of the 
+area surrounding the current location of the device along with the 
+current latitude and longitude of the device as well as four different
+ buttons. The four buttons:
+
+1. Create a Marker at the current location/gps coordinates,
+2. Draws a circle of a pre-defined area around the current location/gps coordinates,
+3. Enables the compass layer available through OSMDroid, and
+4. Draws a line using multiple points saved during operation.
+
+A summary of how it works is that it specifies 
+how frequently it would like to receive updates by creating a `LocationCallback()` 
+object and queries a connected client (the `FusedLocationProviderClient()`) 
+which produces location updates at the desired specifications. 
+With the `FusedLocationProviderClient()`’s callback updating a local position 
+variable called lastLocation, the main activity simply adds layers to its 
+OSMDroid map which do things such as draw a point at lastLocation, or 
+draw a line where one endpoint is lastLocation, draw a circle with a center 
+of lastLocation, etc.
+
 # Conceptual Lessons
 
 # Detailed Code Annotation
