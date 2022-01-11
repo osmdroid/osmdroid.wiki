@@ -224,6 +224,99 @@ At a high level, this function (called whenever the app is started for the first
 
 <details>
 	<summary>onResume()</summary>
+
+```
+override fun onResume() {
+    super.onResume()
+    binding.map.onResume()
+}
+```
+
+No need to discuss; Remember to mention that map should always execute this onResume() command.
+
+</details>
+
+<details>
+	<summary>onPause()</summary>
+	
+```
+override fun onPause() {
+    super.onPause()
+    if (requestingLocationUpdates) {
+        requestingLocationUpdates = false
+        stopLocationUpdates()
+    }
+    binding.map.onPause()
+}
+```
+
+This function will stop location updates whenever the activity enters the ‘Pause’ state.
+
+</details>
+
+<details>
+	<summary>onStart()</summary>
+
+```
+override fun onStart() {
+      super.onStart()
+      EventBus.getDefault().register(this);
+  }
+```
+
+This registers the activity on something called the EventBus whenever `onStart()` is called.
+
+The EventBus is a [third party library](https://github.com/greenrobot/EventBus) designed to “simplify communication between Activities, Fragments, Threads, Services, etc.” Read more of that project’s documentation to understand how that works.
+</details>
+
+<details>
+  <summary>onStop()</summary>
+	
+```
+override fun onStop() {
+      super.onStop()
+      EventBus.getDefault().unregister(this);
+  }
+```
+
+This function unregisters the main activity whenever onStop() is called.
+
+</details>
+
+<details>
+	<summary>onMsg()</summary>
+
+```
+@Subscribe(threadMode = ThreadMode.MAIN)
+fun onMsg(status: MyEventLocationSettingsChange) {
+    if (status.on) {
+        initMap()
+    } else {
+        Timber.i("Stop something")
+    }
+}
+```
+
+The @Subscribe() directive comes from Greenrobot’s EventBus library. It defines onMsg() as being subscribed to the bus with ThreadMode.MAIN, for any event that is pushed onto the bus this function should be called.
+</details>
+
+<details>
+	<summary>onActivityResult()</summary>
+	
+```
+override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+      super.onActivityResult(requestCode, resultCode, data)
+      Timber.d("Settings onActivityResult for $requestCode result $resultCode")
+      if (requestCode == REQUEST_CHECK_SETTINGS) {
+          if (resultCode == RESULT_OK) {
+              initMap()
+          }
+      }
+  }
+```
+
+This function appears to define what happens if this activity is asked for a result? Check when onActivityResult() is called. When returned successfully with the REQUEST_CHECK_SETTINGS code, the map is initialized.
+
 </details>
 
 ## Helper Functions
