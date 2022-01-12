@@ -26,7 +26,8 @@ Chances are good that you want to get a map up and running in your app as soon a
 
 ### Kotlin
  * [How to use the osmdroid library (Kotlin)](How-to-use-the-osmdroid-library-(Kotlin))
-* [Markers, Lines and Polygons (Kotlin)](Markers,-Lines-and-Polygons-(Kotlin))
+ * [Markers, Lines and Polygons (Kotlin)](Markers,-Lines-and-Polygons-(Kotlin))
+ * [Using Device Location (Kotlin)](Incorporating-Location-Updates-Into-an-OSMDroid-Application-(Kotlin))
 
 
 ## Upgrades and Changes
