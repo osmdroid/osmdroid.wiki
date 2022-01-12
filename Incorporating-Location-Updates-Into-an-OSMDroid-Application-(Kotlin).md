@@ -70,10 +70,10 @@ of lastLocation, etc.
 
   The following variables are the first few defined in the main activity. They can be better explained through looking into the
   Android Developers documentation:
-  * activityResultLauncher: ?
-  * fusedLocationProviderClient ([Related Tutorial On Getting the Last Known Location of the Device](https://developer.android.com/training/location/retrieve-current)): ?
-  * location: This is a Location object. It's similar to GPS Coordinates and is a built-in type from android (see earlier import `import android.location.Location`)
-  * locationCallback: ?
+  * ActivityResultLauncher: The [Android Developer documentation](https://developer.android.com/reference/androidx/activity/result/ActivityResultLauncher) describes this as a ‘launcher for a previously-prepared call to start the process of executing an `[ActivityResultContract](https://developer.android.com/reference/androidx/activity/result/contract/ActivityResultContract)`.’
+  * FusedLocationProviderClient ([Related Tutorial On Getting the Last Known Location of the Device](https://developer.android.com/training/location/retrieve-current)): The primary client offered by android services for getting location data (from GPS, network or other sources).
+  * Location: GPS Coordinates, a built-in type coming from Android (see earlier import `import android.location.Location`)
+  * LocationCallback ([Making location requests using the LocationCallback approach](https://developer.android.com/training/location/request-updates#updates)): The LocationCallback is an interface which one can override certain methods. By implementing one of the methods, you can use this object to respond to location update events.
 
 </details>
 
@@ -320,3 +320,303 @@ This function appears to define what happens if this activity is asked for a res
 </details>
 
 ## Helper Functions
+
+<details>
+	<summary>initLocation()</summary>
+
+```
+fun initLoaction() { //call in create
+    fusedLocationClient = LocationServices.getFusedLocationProviderClient(this)
+    readLastKnownLocation()
+}
+```
+
+`initLocation()` appears to get a `FusedLocationProviderClient()` object and then assigns it to the appropriate member property. 
+The function then reads the last known location and sets the appropriate member variable `lastLocation`.
+
+</details>
+
+<details>
+	<summary>startLocationUpdates()</summary>
+
+```
+@SuppressLint("MissingPermission")
+private fun startLocationUpdates() { //onResume
+    fusedLocationClient.requestLocationUpdates(
+        locationRequest,
+        locationCallback,
+        Looper.getMainLooper()
+    )
+}
+```
+
+I’m not sure what `@SuppressLint(`) is doing. [This part of the documentation](https://developer.android.com/reference/android/annotation/SuppressLint) says that this function may “[indicate] that Lint should ignore the specified warnings for the annotated element.”
+
+The main body of the function appears to send a request for location updates according to the activity’s properties `locationRequest` and `locationCallback`.
+
+</details>
+
+<details>
+	<summary>stopLocationUpdates()</summary>
+
+```
+private fun stopLocationUpdates() { //onPause
+      fusedLocationClient.removeLocationUpdates(locationCallback)
+  }
+```
+
+This function simply removes the location callback defined by the activity’s property `locationCallback` which should stop 
+location updates from coming in.
+
+</details>
+
+<details>
+	<summary>readLastKnownLocation()</summary>
+	
+```
+//https://developer.android.com/training/location/retrieve-current
+@SuppressLint("MissingPermission") //permission are checked before
+fun readLastKnownLocation() {
+    fusedLocationClient.lastLocation
+        .addOnSuccessListener { location: Location? ->
+            location?.let { updateLocation(it) }
+        }
+}
+```
+
+This function appears to add an `OnSuccessListener()` object to the 
+lastLocation member of fusedLocationClient. To the best of my ability, 
+I think that this means that the function within the brackets {} is 
+called whenver a “success” value is received from the lastLocation 
+member of `fusedLocationClient`.
+
+</details>
+
+<details>
+	<summary>initCheckLocationSettings()</summary>
+
+```
+fun initCheckLocationSettings() {
+    val builder = LocationSettingsRequest.Builder()
+        .addLocationRequest(locationRequest)
+    val client: SettingsClient = LocationServices.getSettingsClient(this)
+    val task: Task<LocationSettingsResponse> = client.checkLocationSettings(builder.build())
+    task.addOnSuccessListener { locationSettingsResponse ->
+        Timber.d("Settings Location IS OK")
+        MyEventLocationSettingsChange.globalState = true //default
+        initMap()
+        // All location settings are satisfied. The client can initialize
+        // location requests here.
+        // ...
+    }
+
+    task.addOnFailureListener { exception ->
+        if (exception is ResolvableApiException) {
+            // Location settings are not satisfied, but this can be fixed
+            // by showing the user a dialog.
+            Timber.d("Settings Location addOnFailureListener call settings")
+            try {
+                // Show the dialog by calling startResolutionForResult(),
+                // and check the result in onActivityResult().
+                exception.startResolutionForResult(
+                    this@MainActivity,
+                    REQUEST_CHECK_SETTINGS
+                )
+            } catch (sendEx: IntentSender.SendIntentException) {
+                // Ignore the error.
+                Timber.d("Settings Location sendEx??")
+            }
+        }
+    }
+
+}
+```
+
+This function attempts to check the location settings of the property `locationRequest` via the `SettingsClient` from LocationServices. If the check is successful, then a debugging message is printed and the map is initialized. If the check is not successful, then a prompt appears to be displayed on screen. 
+
+The final component (`task.addOnFailureListener`) comes from the [Change Location Settings article in the Android Developers documentation](https://developer.android.com/training/location/change-location-settings#prompt). If the location settings are inappropriate (failure occurs), then this function “displays a dialog that prompts the user for permission to modify the location settings by calling `startResolutionForResult()`.”
+
+</details>
+
+<details>
+	<summary>updateLocation()</summary>
+
+```
+fun updateLocation(newLocation: Location) {
+    lastLoction = newLocation
+    //GUI, MAP TODO
+    binding.tvLat.setText(newLocation.latitude.toString())
+    binding.tvLon.setText(newLocation.longitude.toString())
+    //var currentPoint: GeoPoint = GeoPoint(newLocation.latitude, newLocation.longitude);
+    startPoint.longitude = newLocation.longitude
+    startPoint.latitude = newLocation.latitude
+    mapController.setCenter(startPoint)
+    getPositionMarker().position = startPoint
+    map.invalidate()
+
+}
+```
+
+This function changes the values of the property `lastLocation` in the main activity. It also updates the GUI on the map (specifically it sets the text on the latitude and longitude areas on the application.
+
+The function also updates startPoint with the current latitude and longitude for drawing lines if the user wants to use that feature.
+
+The map is centered on the new coordinate and the marker for the position is changed to be located at the new gps coordinate.
+
+Not sure what `map.invalidate()` does. Let me know and I will give you a reward!
+
+</details>
+
+<details>
+	<summary>initMap()</summary>
+
+```
+fun initMap() {
+    initLoaction()
+    if (!requestingLocationUpdates) {
+        requestingLocationUpdates = true
+        startLocationUpdates()
+    }
+    mapController.setZoom(18.5)
+    mapController.setCenter(startPoint);
+    map.invalidate()
+}
+```
+
+When initializing the map, this first tries to initialize the current location using `initLocation()`. 
+Then, location updates are started using `startLocationUpdates()` if they 
+have not already been turned on. The map’s default zoom (18.5) and center (`startPoint` 
+aka the current location) are also assigned.
+
+</details>
+
+<details>
+	<summary>getPath()</summary>
+
+```
+private fun getPath(): Polyline { //Singelton
+    if (path1 == null) {
+        path1 = Polyline()
+        path1!!.outlinePaint.color = Color.RED
+        path1!!.outlinePaint.strokeWidth = 10f
+        path1!!.addPoint(startPoint.clone())
+        map.overlayManager.add(path1)
+    }
+    return path1!!
+}
+```
+
+This function attempts to add a line (`Polyline()` object) to the map 
+if one does not currently exist. The line will be red with strokeWidth 10f 
+and contains the coordinates from `startPoint()`. It returns the found path.
+
+</details>
+
+<details>
+	<summary>getPositionMarker()</summary>
+
+```
+private fun getPositionMarker(): Marker { //Singelton
+    if (marker == null) {
+        marker = Marker(map)
+        marker!!.title = "Here I am"
+        marker!!.setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
+        marker!!.icon = ContextCompat.getDrawable(this, R.drawable.ic_position);
+        map.overlays.add(marker)
+    }
+    return marker!!
+}
+```
+
+This function adds a marker to the map with title “Here I am” and 
+which is anchored at the relative locations. The marker’s appearance is 
+the image stored in the `ic_position` drawable item.
+
+</details>
+
+<details>
+	<summary>onClickDraw1()</summary>
+
+```
+fun onClickDraw1(view: View?) {
+    startPoint.latitude = startPoint.latitude + (rnd.nextDouble() - 0.5) * 0.001
+    mapController.setCenter(startPoint)
+    getPositionMarker().position = startPoint
+    map.invalidate()
+}
+```
+
+This is a function which is called whenver one of the buttons in the 
+GUI is pressed (see `activity_main.xml` to find out which button is 
+connected to `onClickDraw1()`). For this button, the map is centered 
+at the current value of `startPoint`.
+
+</details>
+
+<details>
+	<summary>onClickDraw2()</summary>
+
+```
+fun onClickDraw2(view: View?) {
+    startPoint.latitude = startPoint.latitude + (rnd.nextDouble() - 0.5) * 0.001
+    mapController.setCenter(startPoint)
+    val circle = Polygon(map)
+    circle.points = Polygon.pointsAsCircle(startPoint, 40.0 + rnd.nextInt(100))
+    circle.fillPaint.color = 0x32323232 //transparent
+    circle.outlinePaint.color = Color.GREEN
+    circle.outlinePaint.strokeWidth = 2f
+    circle.title = "Area X"
+    map.overlays.add(circle) //Duplicate every time new
+    map.invalidate()
+}
+```
+
+This is a function which is called whenever one of the buttons in the GUI 
+is pressed (see `activity_main.xml` to find out which button is connected 
+to `onClickDraw2()`).
+
+When called this function sets the center of the map to be the value of 
+`startPoint`. It also creates a circle with a 40m radius with transparent 
+fill and green boundary that is meant to surround the current gps coordinates.
+
+</details>
+
+<details>
+	<summary>onClickDraw3()</summary>
+
+```
+fun onClickDraw3(view: View?) {
+    val mCompassOverlay = CompassOverlay(this, InternalCompassOrientationProvider(this), map)
+    mCompassOverlay.enableCompass()
+    map.overlays.add(mCompassOverlay)
+    map.invalidate()
+}
+```
+
+This is a function which is called whenever a specific button in the GUI 
+is pressed (see `activity_main.xml` to find out which button is connected 
+to `onClickDraw3()`).
+
+This function simply enables the compass overlay and then adds it to the map.
+</details>
+
+<details>
+	<summary>onClickDraw4()</summary>
+
+```
+fun onClickDraw4(view: View?) {
+    //Polyline path = new Polyline();
+    startPoint.latitude = startPoint.latitude + (rnd.nextDouble() - 0.5) * 0.001
+    startPoint.longitude = startPoint.longitude + (rnd.nextDouble() - 0.5) * 0.001
+    getPath().addPoint(startPoint.clone())
+    map.invalidate()
+}
+```
+
+This is a function which is called whenever a specific button in the 
+GUI is pressed (see `activity_main.xml` to find out which button is connected 
+to `onClickDraw4()`).
+
+This function adds a new point to the map at the current position of the device.
+
+</details>
