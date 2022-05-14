@@ -34,9 +34,10 @@ android.signingConfigs.release.keyPassword=***
 ## Build and publish to Nexus (Maven Central)
 
 ```
-./gradlew clean
 ./release.bat
 ```
+
+Be sure to carefully monitor the output. Gradle does not honor process exit codes so the release script cannot detect a build failure or success.
 
 Go to
 [Sonatype](https://oss.sonatype.org/),
