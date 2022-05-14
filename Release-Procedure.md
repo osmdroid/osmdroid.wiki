@@ -35,12 +35,8 @@ android.signingConfigs.release.keyPassword=***
 
 ```
 ./gradlew clean
-./gradlew --rerun-tasks install -Pprofile=ci
-./gradlew publishArtifacts -Pprofile=sources,javadoc
-./gradlew cC
-./gradlew site
+./release.bat
 ```
-
 
 Go to
 [Sonatype](https://oss.sonatype.org/),
@@ -57,10 +53,6 @@ Output zip is at osmdroid-dist/build/distributions/
 [https://play.google.com/apps/publish/](https://play.google.com/apps/publish/)
 
 Output APK is at OpenStreetMapViewer\build\outputs\apk\OpenStreetMapViewer-{version}-release.apk
-
-## Push the site changes
-
-Copy the contents of "build/src" into a separate clone of osmdroid on the branch `gh-pages`, commit and push.
 
 ## Post-release steps
 
