@@ -93,12 +93,12 @@ public class MainActivity extends AppCompatActivity{
         map = (MapView) findViewById(R.id.map);
         map.setTileSource(TileSourceFactory.MAPNIK);
 
-        requestPermissionsIfNecessary(new String[] {
+        requestPermissionsIfNecessary(arrayOf(
             // if you need to show the current location, uncomment the line below
             // Manifest.permission.ACCESS_FINE_LOCATION,
             // WRITE_EXTERNAL_STORAGE is required in order to show the map
             Manifest.permission.WRITE_EXTERNAL_STORAGE
-        });
+        ));
     }
 
     @Override
@@ -127,7 +127,7 @@ public class MainActivity extends AppCompatActivity{
         for (int i = 0; i < grantResults.length; i++) {
             permissionsToRequest.add(permissions[i]);
         }
-        if (permissionsToRequest.size() > 0) {
+        if (permissionsToRequest.size > 0) {
             ActivityCompat.requestPermissions(
                 this,
                 permissionsToRequest.toArray(new String[0]),
@@ -144,7 +144,7 @@ public class MainActivity extends AppCompatActivity{
                 permissionsToRequest.add(permission);
             }
         }
-        if (permissionsToRequest.size() > 0) {
+        if (permissionsToRequest.size > 0) {
             ActivityCompat.requestPermissions(
                 this,
                 permissionsToRequest.toArray(new String[0]),
