@@ -67,16 +67,16 @@ import org.osmdroid.views.MapView
 import java.util.ArrayList
 
 class MainActivity : AppCompatActivity() {
-    private val REQUEST_PERMISSIONS_REQUEST_CODE = 1;
-    private lateinit var map : MapView;
+    private val REQUEST_PERMISSIONS_REQUEST_CODE = 1
+    private lateinit var map : MapView
     override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState);
+        super.onCreate(savedInstanceState)
 
         //handle permissions first, before map is created. not depicted here
 
         //load/initialize the osmdroid configuration, this can be done
         // This won't work unless you have imported this: org.osmdroid.config.Configuration.*
-        getInstance().load(this, PreferenceManager.getDefaultSharedPreferences(this));
+        getInstance().load(this, PreferenceManager.getDefaultSharedPreferences(this))
         //setting this before the layout is inflated is a good idea
         //it 'should' ensure that the map has a writable location for the map cache, even without permissions
         //if no tiles are displayed, you can try overriding the cache path using Configuration.getInstance().setCachePath
@@ -85,49 +85,49 @@ class MainActivity : AppCompatActivity() {
         //tile servers will get you banned based on this string.
 
         //inflate and create the map
-        setContentView(R.layout.activity_main);
+        setContentView(R.layout.activity_main)
 
         map = findViewById<MapView>(R.id.map)
-        map.setTileSource(TileSourceFactory.MAPNIK);
+        map.setTileSource(TileSourceFactory.MAPNIK)
     }
 
     override fun onResume() {
-        super.onResume();
+        super.onResume()
         //this will refresh the osmdroid configuration on resuming.
         //if you make changes to the configuration, use
         //SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         //Configuration.getInstance().load(this, PreferenceManager.getDefaultSharedPreferences(this));
-        map.onResume(); //needed for compass, my location overlays, v6.0.0 and up
+        map.onResume() //needed for compass, my location overlays, v6.0.0 and up
     }
 
     override fun onPause() {
-        super.onPause();
+        super.onPause()
         //this will refresh the osmdroid configuration on resuming.
         //if you make changes to the configuration, use
         //SharedPreferences prefs = PreferenceManager.getDefaultSharedPreferences(this);
         //Configuration.getInstance().save(this, prefs);
-        map.onPause();  //needed for compass, my location overlays, v6.0.0 and up
+        map.onPause()  //needed for compass, my location overlays, v6.0.0 and up
     }
 
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
-        val permissionsToRequest = ArrayList<String>();
-        var i = 0;
+        val permissionsToRequest = ArrayList<String>()
+        var i = 0
         while (i < grantResults.size) {
-            permissionsToRequest.add(permissions[i]);
-            i++;
+            permissionsToRequest.add(permissions[i])
+            i++
         }
         if (permissionsToRequest.size > 0) {
             ActivityCompat.requestPermissions(
                     this,
                     permissionsToRequest.toTypedArray(),
-                    REQUEST_PERMISSIONS_REQUEST_CODE);
+                    REQUEST_PERMISSIONS_REQUEST_CODE)
         }
     }
 
 
     /*private fun requestPermissionsIfNecessary(String[] permissions) {
-        ArrayList<String> permissionsToRequest = new ArrayList<>();
-        for (String permission : permissions) {
+        val permissionsToRequest = ArrayList<String>();
+        permissions.forEach { permission ->
         if (ContextCompat.checkSelfPermission(this, permission)
                 != PackageManager.PERMISSION_GRANTED) {
             // Permission is not granted
@@ -205,9 +205,9 @@ Notice: this is a very simple example that does not handle android lifecycle cor
 Versions 5.6.5 and older, you'll need to handle automatically disabling/enabling the compass/orientation provider with android life cycle events.
 Version 6.0.0, this is handled so long as you call map view onPause and onResume appropriately.
 ````kotlin
-compassOverlay = new CompassOverlay(context, InternalCompassOrientationProvider(context), map);
-compassOverlay.enableCompass();
-map.overlays.add(compassOverlay);
+compassOverlay = CompassOverlay(context, InternalCompassOrientationProvider(context), map)
+compassOverlay.enableCompass()
+map.overlays.add(compassOverlay)
 ````
 
 ## How to enable the Grid line Overlay
@@ -226,10 +226,10 @@ map.overlays.add(overlay);
 ## How to enable rotation gestures
 
 ````kotlin
-val rotationGestureOverlay = new RotationGestureOverlay(context, mMapView);
+val rotationGestureOverlay = RotationGestureOverlay(mMapView)
 rotationGestureOverlay.isEnabled
-map.setMultiTouchControls(true);
-map.overlys.add(rotationGestureOverlay);
+map.setMultiTouchControls(true)
+map.overlays.add(rotationGestureOverlay)
 ````
 
 ## How to add Map Scale bar overlay
@@ -244,19 +244,19 @@ val dm : DisplayMetrics = context.resources.displayMetrics
 val scaleBarOverlay = ScaleBarOverlay(mapView)
 scaleBarOverlay.setCentred(true)
 //play around with these values to get the location on screen in the right place for your application
-mScaleBarOverlay.setScaleBarOffset(dm.widthPixels / 2, 10);
-mMapView.overlays.add(scaleBarOverlay);
+mScaleBarOverlay.setScaleBarOffset(dm.widthPixels / 2, 10)
+mMapView.overlays.add(scaleBarOverlay)
 ````
 
 ## How to add the built-in Minimap
 
 ````kotlin
-val minimapOverlay = MinimapOverlay(context, mMapView.tileRequestCompleteHandler);
-minimapOverlay.setWidth(dm.widthPixels / 5);
-minimapOverlay.setHeight(dm.heightPixels / 5);
+val minimapOverlay = MinimapOverlay(context, mMapView.tileRequestCompleteHandler)
+minimapOverlay.setWidth(dm.widthPixels / 5)
+minimapOverlay.setHeight(dm.heightPixels / 5)
 //optionally, you can set the minimap to a different tile source
-//minimapOverlay.setTileSource(....);
-map.overlays.add(minimapOverlay);
+//minimapOverlay.setTileSource(....)
+map.overlays.add(minimapOverlay)
 ````
 
 ## How do I place icons on the map with a click listener?
@@ -306,7 +306,7 @@ To use this, add this to your gradle build file:
 
 In Kotlin
 ```kotlin
-folder: List<Overlay> = ShapeConverter.convert(mapView, File(myshape))
+val folder: List<Overlay> = ShapeConverter.convert(mapView, File(myshape))
 mapView.overlayManager.addAll(folder)
 mapView.invalidate()
 ```
