@@ -37,6 +37,10 @@ General guidance
 
 [Maperitive](http://maperitive.net/) supports generating tile images from OSM data API and can be used as a replacement for MOBAC which has been [blocked by openstreetmap.org](http://wiki.openstreetmap.org/wiki/Blocked_applications) for overusing traffic.
 
+## Go Map Creator
+
+CLI utility written in Go. Supports multiple map layers and image compression. Outputs an atlas in osmdroid SQLite format. See the [README.md for more information](https://github.com/andrejsoucek/map-creator#readme).
+
 ## Use osmdroid's Cache Manager on device ( > version 5.2)
 
 The Cache Manager provides programmatic access to the `cache of downloaded tiles`. It can also be used to create `tile archives`. Two key points here:
