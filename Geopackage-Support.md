@@ -8,11 +8,7 @@ or change frequently.
 
 ## What is Geopackage?
 
-GeoPackage is an open standard geographic data storage file that blends the benefits of SQLite relational database technology with spatial data storage. It is a portable, lightweight, and effective method to keep and exchange geospatial data across devices and apps. 
-
-GeoPackage allows you to keep a broad variety of geographic data formats in both 2D and 3D, including points, lines, polygons, and raster pictures. It also allows metadata and styling information, making it a complete option for geographic data storage, sharing, and visualization. 
-
-GeoPackage is a common option for geospatial data storing and sharing that has been extensively embraced by many groups in the geospatial industry.
+GeoPackage is an open standard file that stores geospatial data using SQLite technology. It is portable, lightweight, and supports various data types in 2D and 3D. It also allows metadata and styling information, making it a comprehensive solution for geospatial data storage, sharing, and visualization. It is widely used in the geospatial industry.
 
 For more information, refer https://www.geopackage.org/
 
