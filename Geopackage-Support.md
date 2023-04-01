@@ -29,9 +29,10 @@ This code was adopted from NGA's Geopackage support library
 and their adapter for Google Maps. Since the APIs between
 Google Maps and Osmdroid are so similiar, much of the code was
 used with only minor modifications.
-https://github.com/ngageoint/geopackage-android
 
-The GeoPackage Core API, which osmdroid refers to, is written in Java and can be found at https://github.com/ngageoint/geopackage-core-java.
+The GeoPackage Core API, which osmdroid refers to, is written in Java for Android and can be found at https://github.com/ngageoint/geopackage-android
+
+
 
 ## License
 
