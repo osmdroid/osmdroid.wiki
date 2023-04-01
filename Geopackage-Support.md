@@ -31,6 +31,8 @@ Google Maps and Osmdroid are so similiar, much of the code was
 used with only minor modifications.
 https://github.com/ngageoint/geopackage-android
 
+The GeoPackage Core API, which osmdroid refers to, is written in Java and can be found at https://github.com/ngageoint/geopackage-core-java.
+
 ## License
 
 This library: Inherited from the NGA code base
@@ -50,7 +52,7 @@ compile 'org.osmdroid:osmdroid-geopackage:<VERSION>'
 
 ### Adding a geopackage raster tile set to the osmdroid map
 
-Note: It was introduced in Osmdroid 5.6.4 for GeoPackage API version 2.0.1. However, in OsmDroid 6.1.17, a new GeoPackage API version 6.5.0 was introduced.
+Note: It was introduced in Osmdroid 5.6.4 for GeoPackage Core API version 2.0.1. However, in OsmDroid 6.1.17, a new GeoPackage Core API version 6.5.0 was introduced.
 
 For a complete working example see:
 
@@ -95,7 +97,7 @@ Set the tile source by selecting a tile table in the geopackage database. Since 
 
 ### Adding a geopackage features to the osmdroid map
 
-Note: It was introduced in Osmdroid 5.6.5 for GeoPackage API version 2.0.1. However, in OsmDroid 6.1.17, a new GeoPackage API version 6.5.0 was introduced.
+Note: It was introduced in Osmdroid 5.6.5 for GeoPackage Core API version 2.0.1. However, in OsmDroid 6.1.17, a new GeoPackage Core API version 6.5.0 was introduced.
 
 For a complete working example see:
 
@@ -199,7 +201,7 @@ Start the conversion
 
 ### Adding a geopackage feature tile set to the osmdroid map
 
-Note: It was introduced in Osmdroid 5.6.5 for GeoPackage API version 2.0.1. However, in OsmDroid 6.1.17, a new GeoPackage API version 6.5.0 was introduced.
+Note: It was introduced in Osmdroid 5.6.5 for GeoPackage Core API version 2.0.1. However, in OsmDroid 6.1.17, a new GeoPackage Core API version 6.5.0 was introduced.
 
 For a complete working example see:
 
