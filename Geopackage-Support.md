@@ -1,3 +1,4 @@
+
 # Geopackage support for osmdroid
 
 NOTICE: 
@@ -45,21 +46,21 @@ compile 'org.osmdroid:osmdroid-geopackage:<VERSION>'
 
 ### Adding a geopackage raster tile set to the osmdroid map
 
-Note: this was added in 5.6.4
+Note: It was introduced in Osmdroid 5.6.4 for GeoPackage API version 2.0.1. However, in OsmDroid 6.1.17, a new GeoPackage API version 6.5.0 was introduced.
 
 For a complete working example see:
 
-https://github.com/osmdroid/osmdroid/blob/master/OpenStreetMapViewer/src/main/java/org/osmdroid/samplefragments/tileproviders/GeopackageSample.java
+https://github.com/osmdroid/osmdroid/blob/master/OpenStreetMapViewer/src/main/java/org/osmdroid/samplefragments/geopackage/GeopackageSample.java
 
 First let's up our map source, geopackage needs you to explicitly specify which map files to load
 
 ````
 
-GeoPackageProvider.TileSourceBounds tileSourceBounds;
 XYTileSource currentSource = null;
 GeoPackageProvider geoPackageProvider = null;
 
 
+//first let's up our map source, geopackage needs you to explicitly specify which map files to load
 //this bit does some basic file system scanning
 Set<File> mapfiles = findMapFiles();
 //do a simple scan of local storage for .gpkg files.
@@ -73,43 +74,30 @@ geoPackageProvider = new GeoPackageProvider(maps, this.getContext());
 mMapView.setTileProvider(geoPackageProvider);
 ````
 
-Set the tile source by selecting a tile table in the geopackage database
+Set the tile source by selecting a tile table in the geopackage database. Since you're probably looking at a grey grid, center the map where the tiles are
 ````
 //get the list of sources
-List<GeoPackageMapTileModuleProvider.Container> tileSources = geoPackageProvider.geoPackageMapTileModuleProvider().getTileSources();
+List<GeopackageRasterTileSource> tileSources = geoPackageProvider.geoPackageMapTileModuleProvider().getTileSources();
 
-//here we're keeping track of the current tile source so we can reference it later, primarly for
-//displaying the bounds of the tile set
-boolean sourceSet = false;
-for (int i = 0; i < tileSources.size(); i++) {
-    //this is a list of geopackages, since we only support tile tables, pick the first one of those
-    //ideally this should populate a spinner so that the user can select whatever tile source they want
-    if (tileSources.get(i) != null && !tileSources.get(i).tiles.isEmpty()) {
-        currentSource = (XYTileSource) geoPackageProvider.getTileSource(tileSources.get(i).database,
-            tileSources.get(0).tiles.get(i)
-        );
-        mMapView.setTileSource(currentSource);
-        sourceSet = true;
-        break;
-    }
+boolean sourceSet = false;  
+  
+List<GeopackageRasterTileSource> tileSources = geoPackageProvider.geoPackageMapTileModuleProvider().getTileSources();  
+if (!tileSources.isEmpty()) {  
+    getmMapView().setTileSource(tileSources.get(0));
+    getmMapView().zoomToBoundingBox(tileSources.get(0).getBounds(), true);  
+    getmMapView().getController().setZoom(tileSources.get(0).getMinimumZoomLevel());  
+    sourceSet = true;  
 }
 
 ````
-
-Finally, since you're probably looking at a grey grid, center the map where the tiles are
-
-````
-tileSourceBounds = geoPackageProvider.getTileSourceBounds();
-if (tileSourceBounds != null) {
-    mMapView.zoomToBoundingBox(tileSourceBounds.bounds, true);
-    mMapView.getController().setZoom(tileSourceBounds.minzoom);
-}
-````
-
 
 ### Adding a geopackage features to the osmdroid map
 
-Note: this was added after 5.6.5.
+Note: It was introduced in Osmdroid 5.6.5 for GeoPackage API version 2.0.1. However, in OsmDroid 6.1.17, a new GeoPackage API version 6.5.0 was introduced.
+
+For a complete working example see:
+
+https://github.com/osmdroid/osmdroid/blob/master/OpenStreetMapViewer/src/main/java/org/osmdroid/samplefragments/geopackage/GeopackageFeatures.java
 
 For smale feature sets, you can use the following code to convert all
 features in a given geopackage feature table into osmdroid overlays (Marker, Polyline and Polygon).
@@ -117,106 +105,140 @@ features in a given geopackage feature table into osmdroid overlays (Marker, Pol
 Find our geopackages
 
 ````
-Set<File> mapfiles = findMapFiles();
-//do a simple scan of local storage for .gpkg files.
-File[] maps = new File[mapfiles.size()];
-maps = mapfiles.toArray(maps);
+    //first let's up our map source, geopackage needs you to explicitly specify which map files to load
+    //this bit does some basic file system scanning
+    Set<File> mapfiles = findMapFiles();
+    //do a simple scan of local storage for .gpkg files.
+    File[] maps = new File[mapfiles.size()];
+    maps = mapfiles.toArray(maps);
 ````
 
 Import them into the NGA manager
 ````
-// Get a manager
-GeoPackageManager manager = GeoPackageFactory.getManager(getContext());
-
-// Available databases
-List<String> databases = manager.databases();
-
-// Import database
-for (File f : maps) {
-    try {
-        boolean imported = manager.importGeoPackage(f);
-    } catch (Exception ex) {
-        ex.printStackTrace();
+    // Get a manager
+    GeoPackageManager manager = GeoPackageFactory.getManager(getContext());
+    // Available databases
+    List<String> databases = manager.databases();
+    // Import database
+    for (File f : maps) {
+        try {
+            boolean imported = manager.importGeoPackage(f);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
     }
-}
 ````
 
 Start the conversion
 
 ````
-// Open database, we are assuming the first one is the one we want
-// good place to ask the user
-GeoPackage geoPackage = manager.open(databases.get(0));
+    if (!databases.isEmpty()) {
+        // Open database
+        for (int k = 0; k < databases.size(); k++) {
+            GeoPackage geoPackage = manager.open(databases.get(k));
+            // Feature tile tables
+            List<String> features = geoPackage.getFeatureTables();
+            // Query Features
+            if (!features.isEmpty()) {
+                for (int i = 0; i < features.size(); i++) {
 
-OsmMapShapeConverter converter = new OsmMapShapeConverter(null);
+                    MarkerOptions markerRenderingOptions = new MarkerOptions();
+                    PolylineOptions polylineRenderingOptions = new PolylineOptions();
+                    polylineRenderingOptions.setWidth(2f);
+                    polylineRenderingOptions.setColor(Color.argb(100, 255, 0, 0));
+                    polylineRenderingOptions.setTitle(databases.get(k) + ":" + features.get(i));
 
-// Feature tile tables
-List<String> features = geoPackage.getFeatureTables();
+                    PolygonOptions polygonOptions = new PolygonOptions();
+                    polygonOptions.setStrokeWidth(2f);
+                    polygonOptions.setFillColor(Color.argb(100, 255, 0, 255));
+                    polygonOptions.setStrokeColor(Color.argb(100, 0, 0, 255));
+                    polygonOptions.setTitle(databases.get(k) + ":" + features.get(i));
 
-// Query Features
-// get the first table, this is an assumption, ask the user what they want
+                    OsmMapShapeConverter converter = new OsmMapShapeConverter(null, markerRenderingOptions, polylineRenderingOptions, polygonOptions);
 
-String featureTable = features.get(0);
-FeatureDao featureDao = geoPackage.getFeatureDao(featureTable);
-FeatureCursor featureCursor = featureDao.queryForAll();
-try {
-    while (featureCursor.moveToNext()) {
-        try {
-            FeatureRow featureRow = featureCursor.getRow();
-            GeoPackageGeometryData geometryData = featureRow.getGeometry();
-            Geometry geometry = geometryData.getGeometry();
-            converter.addToMap(mMapView, geometry);
-        } catch (Exception ex) {
-            ex.printStackTrace();
+                    String featureTable = features.get(i);
+                    FeatureDao featureDao = geoPackage.getFeatureDao(featureTable);
+                    FeatureCursor featureCursor = featureDao.queryForAll();
+                    try {
+                        while (featureCursor.moveToNext()) {
+                            try {
+                                FeatureRow featureRow = featureCursor.getRow();
+                                GeoPackageGeometryData geometryData = featureRow.getGeometry();
+                                if ("statesQGIS".equals(featureTable) && "states10".equals(databases.get(k))) {
+                                    //cheating here a bit, if you happen to have the states10.gpkg file
+                                    //this will colorize thes tates based on the 2016 presential election results
+
+                                    //get it here: https://github.com/opengeospatial/geopackage/raw/gh-pages/data/states10.gpkg
+                                    String state = (String) featureRow.getValue("STATE_NAME");
+                                    String stateabbr = (String) featureRow.getValue("STATE_ABBR");
+                                    long population = (long) featureRow.getValue("POP1996");
+                                    applyTheming(state, stateabbr, population, polygonOptions);
+                                }
+                                Geometry geometry = geometryData.getGeometry();
+                                converter.addToMap(getmMapView(), geometry);
+                            } catch (Exception ex) {
+                                ex.printStackTrace();
+                            }
+                            // ...
+                        }
+                    } finally {
+                        featureCursor.close();
+                    }
+                }
+            } else
+                showMessage(getContext(), "No feature tables available in " + geoPackage.getName(), Toast.LENGTH_LONG);
         }
-        // ...
+    } else {
+        showMessage(getContext(), "No databases available", Toast.LENGTH_LONG);
     }
-} finally {
-    featureCursor.close();
-}
 
 ````
 
 
 ### Adding a geopackage feature tile set to the osmdroid map
 
-This was added after 5.6.5
+Note: It was introduced in Osmdroid 5.6.5 for GeoPackage API version 2.0.1. However, in OsmDroid 6.1.17, a new GeoPackage API version 6.5.0 was introduced.
+
+For a complete working example see:
+
+https://github.com/osmdroid/osmdroid/blob/master/OpenStreetMapViewer/src/main/java/org/osmdroid/samplefragments/geopackage/GeopackageFeatureTiles.java
 
 The following code opens a Geopackage database and adds 1 tile overlay to the map per feature tile table.
 
 ````
- // Get a manager
-GeoPackageManager manager = GeoPackageFactory.getManager(getContext());
+    // Get a manager
+    GeoPackageManager manager = GeoPackageFactory.getManager(getContext());
 
-// Available databases
-List<String> databases = manager.databases();
+    // Available databases
+    List<String> databases = manager.databases();
 
-// Import database
-for (File f : maps) {
-	try {
-		boolean imported = manager.importGeoPackage(f);
-	} catch (Exception ex) {
-		ex.printStackTrace();
-	}
-}
+    // Import database
+    for (File f : maps) {
+        try {
+            boolean imported = manager.importGeoPackage(f);
+        } catch (Exception ex) {
+            ex.printStackTrace();
+        }
+    }
 
-if (!databases.isEmpty()) {
-	for (int k = 0; k < databases.size(); k++) {
-		// Open database
-		GeoPackage geoPackage = manager.open(databases.get(k));
-		// Feature tile tables
-		List<String> features = geoPackage.getFeatureTables();
-		// Query Features
-		if (!features.isEmpty()) {
-			for (int i = 0; i < features.size(); i++) {
-				GeoPackageFeatureTileProvider provider = new GeoPackageFeatureTileProvider(
-					new XYTileSource(databases.get(k) + ":" + features.get(i),0,22,256,"png",new String[0])
-				);
-				GeopackageFeatureTilesOverlay overlay = new GeopackageFeatureTilesOverlay(provider,getContext());
-				overlay.setDatabaseAndFeatureTable(databases.get(k),  features.get(i));
-				mMapView.getOverlayManager().add(overlay);
-			}
-		}
-	}
-}
+    if (!databases.isEmpty()) {
+
+        for (int k = 0; k < databases.size(); k++) {
+            // Open database
+            GeoPackage geoPackage = manager.open(databases.get(k));
+            // Feature tile tables
+            List<String> features = geoPackage.getFeatureTables();
+            // Query Features
+            if (!features.isEmpty()) {
+                for (int i = 0; i < features.size(); i++) {
+                    GeoPackageFeatureTileProvider provider = new GeoPackageFeatureTileProvider(
+                            new XYTileSource(databases.get(k) + ":" + features.get(i), 0, 22, 256, "png", new String[0])
+                    );
+                    GeopackageFeatureTilesOverlay overlay = new GeopackageFeatureTilesOverlay(provider, getContext());
+                    overlay.setDatabaseAndFeatureTable(databases.get(k), features.get(i));
+                    getmMapView().getOverlayManager().add(overlay);
+                }
+            }
+        }
+    }
 ````
