@@ -59,40 +59,38 @@ https://github.com/osmdroid/osmdroid/blob/master/OpenStreetMapViewer/src/main/ja
 First let's up our map source, geopackage needs you to explicitly specify which map files to load
 
 ````
+    XYTileSource currentSource = null;
+    GeoPackageProvider geoPackageProvider = null;
 
-XYTileSource currentSource = null;
-GeoPackageProvider geoPackageProvider = null;
 
-
-//first let's up our map source, geopackage needs you to explicitly specify which map files to load
-//this bit does some basic file system scanning
-Set<File> mapfiles = findMapFiles();
-//do a simple scan of local storage for .gpkg files.
-File[] maps = new File[mapfiles.size()];
-maps = mapfiles.toArray(maps);
+    //first let's up our map source, geopackage needs you to explicitly specify which map files to load
+    //this bit does some basic file system scanning
+    Set<File> mapfiles = findMapFiles();
+    //do a simple scan of local storage for .gpkg files.
+    File[] maps = new File[mapfiles.size()];
+    maps = mapfiles.toArray(maps);
 ````
 
 Set the tile provider
 ````
-geoPackageProvider = new GeoPackageProvider(maps, this.getContext());
-mMapView.setTileProvider(geoPackageProvider);
+    geoPackageProvider = new GeoPackageProvider(maps, this.getContext());
+    mMapView.setTileProvider(geoPackageProvider);
 ````
 
 Set the tile source by selecting a tile table in the geopackage database. Since you're probably looking at a grey grid, center the map where the tiles are
 ````
-//get the list of sources
-List<GeopackageRasterTileSource> tileSources = geoPackageProvider.geoPackageMapTileModuleProvider().getTileSources();
+    //get the list of sources
+    List<GeopackageRasterTileSource> tileSources = geoPackageProvider.geoPackageMapTileModuleProvider().getTileSources();
 
-boolean sourceSet = false;  
-  
-List<GeopackageRasterTileSource> tileSources = geoPackageProvider.geoPackageMapTileModuleProvider().getTileSources();  
-if (!tileSources.isEmpty()) {  
-    getmMapView().setTileSource(tileSources.get(0));
-    getmMapView().zoomToBoundingBox(tileSources.get(0).getBounds(), true);  
-    getmMapView().getController().setZoom(tileSources.get(0).getMinimumZoomLevel());  
-    sourceSet = true;  
-}
-
+    boolean sourceSet = false;  
+      
+    List<GeopackageRasterTileSource> tileSources = geoPackageProvider.geoPackageMapTileModuleProvider().getTileSources();  
+    if (!tileSources.isEmpty()) {  
+        getmMapView().setTileSource(tileSources.get(0));
+        getmMapView().zoomToBoundingBox(tileSources.get(0).getBounds(), true);  
+        getmMapView().getController().setZoom(tileSources.get(0).getMinimumZoomLevel());  
+        sourceSet = true;  
+    }
 ````
 
 ### Adding a geopackage features to the osmdroid map
