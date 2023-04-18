@@ -53,7 +53,7 @@ compile 'org.osmdroid:osmdroid-geopackage:<VERSION>'
 
 ### Adding a geopackage raster tile set to the osmdroid map
 
-Note: It was introduced in Osmdroid 5.6.4 for GeoPackage Core API version 2.0.1. However, in OsmDroid 6.1.17, a new GeoPackage Core API version 6.5.0 was introduced.
+Note: It was introduced in Osmdroid 5.6.4 for GeoPackage Core API version 2.0.1. However, in OsmDroid 6.1.17, a new GeoPackage Core API version 6.6.0 was introduced.
 
 For a complete working example see:
 
