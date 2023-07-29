@@ -194,9 +194,9 @@ Versions 5.6.5 and older, you'll need to handle automatically disabling/enabling
 Version 6.0.0, this is handled so long as you call map view onPause and onResume appropriately.
 
 ````java
-locationOverlay = MyLocationNewOverlay(GpsMyLocationProvider(context), map);
+this.mLocationOverlay = new MyLocationNewOverlay(new GpsMyLocationProvider(context), this.map);
 this.mLocationOverlay.enableMyLocation();
-map.overlays.add(locationOverlay)
+this.map.getOverlays().add(this.mLocationOverlay);
 ````
 
 ## How to add a compass overlay
