@@ -177,7 +177,7 @@ However, for more control over your `MapView`, you will want to create a `MapVie
 ```java
 @Override
 public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-    map = MapView(inflater.getContext(), 256, getContext());
+    map = MapView(inflater.getContext(), MapTileProviderBasic(inflater.getContext()));
     return map
 }
 ```
