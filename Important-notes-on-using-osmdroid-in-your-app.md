@@ -55,7 +55,7 @@ Prefer using MapViews via xml layouts instead as demonstrated in
 
 ## How to credit OpenStreetMap
 
-OpenStreetMap requires that you add “© OpenStreetMap contributors” to the map, if you use their data. For more dedails see http://www.openstreetmap.org/copyright/en 
+OpenStreetMap requires that you add “© OpenStreetMap contributors” to the map, if you use their data. For more details see http://www.openstreetmap.org/copyright/en 
 
 ## Handling Cache Storage
 
