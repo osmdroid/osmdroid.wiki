@@ -59,3 +59,10 @@ Chances are good that you want to get a map up and running in your app as soon a
  * [How to build osmdroid from source](How-to-build-osmdroid-from-source)
  * [Debugging osmdroid](Debugging-osmdroid)
  * [Release Procedure](Release-Procedure)
+
+## Using chatgpt to improve code quality ?
+
+Make sure your code stays undetected by ai detectors with ChatGPT-undetected.com
+
+[ChatGPT-Undetected.com](https://www.chatgpt-undetected.com/)
+
