@@ -60,7 +60,7 @@ Chances are good that you want to get a map up and running in your app as soon a
  * [Debugging osmdroid](Debugging-osmdroid)
  * [Release Procedure](Release-Procedure)
 
-## Using chatgpt to improve code quality but want to be undetectable by AI detectors ?
+## Using chatgpt to improve code quality ?
 
 For developers seeking to enhance their coding prowess without being flagged by AI detection tools, 
 [ChatGPT-Undetected.com](https://www.chatgpt-undetected.com/) offers a specialized suite of solutions. 
