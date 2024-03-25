@@ -441,16 +441,20 @@ MapTileProviderBasic provider = new MapTileProviderBasic(getActivity(), new Onli
 			}
 		});
 ````
-Note: the method `tile2boundingBox` was pulled from OSM's [Slippy Map](http://wiki.openstreetmap.org/wiki/Slippy_map_tilenames#Java) wiki entry. It converts a tile coordinate to a lat/lon bounds.
+Note: the method `tile2boundingBox` was pulled from OSM's [Slippy Map](http://wiki.openstreetmap.org/wiki/Slippy_map_tilenames#Java) wiki entry. It converts a tile coordinate to a lat/lon bounds.  
  3. Create the tile layer
-````  TilesOverlay layer = new TilesOverlay(provider, getActivity());````
+````  
+TilesOverlay layer = new TilesOverlay(provider, getActivity());
+````  
  4. Important, set the background and loading bits to transparent
 ````
-		layer.setLoadingBackgroundColor(Color.TRANSPARENT);
-		layer.setLoadingLineColor(Color.TRANSPARENT);
+layer.setLoadingBackgroundColor(Color.TRANSPARENT);
+layer.setLoadingLineColor(Color.TRANSPARENT);
 ````
  5. Add it to the map view
-```` mMapView.getOverlays().add(layer); ````
+```` 
+mMapView.getOverlays().add(layer); 
+````
 
 
 
