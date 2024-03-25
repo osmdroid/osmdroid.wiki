@@ -441,7 +441,8 @@ MapTileProviderBasic provider = new MapTileProviderBasic(getActivity(), new Onli
 			}
 		});
 ````
-Note: the method `tile2boundingBox` was pulled from OSM's [Slippy Map](http://wiki.openstreetmap.org/wiki/Slippy_map_tilenames#Java) wiki entry. It converts a tile coordinate to a lat/lon bounds.  
+   Note: the method `tile2boundingBox` was pulled from OSM's [Slippy Map](http://wiki.openstreetmap.org/wiki/Slippy_map_tilenames#Java) wiki entry. It converts a tile coordinate to a lat/lon bounds.  
+
  3. Create the tile layer
 ````  
 TilesOverlay layer = new TilesOverlay(provider, getActivity());
