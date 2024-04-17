@@ -9,7 +9,8 @@ This page lists projects that use osmdroid, separated into those that use the ja
 If you know of any inaccuracies or additions to this page, please add a comment.
 
 Projects using osmdroid jar/aar
-
+* [Fubá EA - BoRa Applications on Play Store](https://play.google.com/store/apps/dev?id=5345785566768321202)
+_A brazillian Environmental Educational company developed a series of Android applications for public or private spaces in Brazil. Providing offline maps and content for those spaces._
 * [Listick Fake GPS](https://play.google.com/store/apps/details?id=project.listick.fakegps) - fake gps app with routing
 * [BoatSpeed](https://play.google.com/store/apps/details?id=de.herberlin.boatspeed) nautical navigation and tracking
 * MySpeed
